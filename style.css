@@ -30,7 +30,8 @@ body {
   flex-direction: column;
 }
 
-button, input {
+button,
+input {
   font: inherit;
 }
 
@@ -38,9 +39,17 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 .hidden {
   display: none !important;
 }
+
+/* ========================================
+   CABEÇALHO
+======================================== */
 
 .topbar {
   min-height: 76px;
@@ -75,6 +84,10 @@ button {
   box-shadow: 0 7px 15px #5267d83b;
 }
 
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
 .app-shell {
   width: min(1120px, calc(100% - 36px));
   margin: 32px auto 52px;
@@ -84,6 +97,70 @@ button {
 .screen {
   animation: rise .28s ease both;
 }
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-weight: 900;
+  transition: transform .15s, background .15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+input:focus-visible {
+  outline: 3px solid #8c9aff;
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 8px 18px #5267d82b;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--lavender);
+  color: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  background: #eef0fb;
+}
+
+.btn-large {
+  padding: 16px 23px;
+}
+
+.btn-small {
+  padding: 9px 13px;
+  border-radius: 11px;
+  font-size: .88rem;
+}
+
+/* ========================================
+   TELA INICIAL
+======================================== */
 
 .hero-screen {
   min-height: 550px;
@@ -133,62 +210,6 @@ button {
   flex-wrap: wrap;
 }
 
-.btn {
-  border: 0;
-  border-radius: 14px;
-  padding: 13px 20px;
-  font-weight: 900;
-  transition: transform .15s, background .15s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:focus-visible,
-input:focus-visible {
-  outline: 3px solid #8c9aff;
-  outline-offset: 3px;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: white;
-  box-shadow: 0 8px 18px #5267d82b;
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
-
-.btn-secondary {
-  background: var(--lavender);
-  color: var(--primary-dark);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--muted);
-}
-
-.btn-ghost:hover {
-  background: #eef0fb;
-}
-
-.btn-large {
-  padding: 16px 23px;
-}
-
-.btn-small {
-  padding: 9px 13px;
-  border-radius: 11px;
-  font-size: .88rem;
-}
-
 .hero-note {
   display: flex;
   gap: 9px;
@@ -205,6 +226,10 @@ input:focus-visible {
   background: #6fc49a;
   box-shadow: 0 0 0 5px #e3f7ec;
 }
+
+/* ========================================
+   ILUSTRAÇÃO DA TELA INICIAL
+======================================== */
 
 .hero-art {
   height: 440px;
@@ -286,7 +311,10 @@ input:focus-visible {
   font-size: 62px;
 }
 
-.letter-tile {
+/* Letras decorativas da tela inicial.
+   Não utilizar esta classe nas peças do jogo. */
+
+.hero-art .letter-tile {
   position: absolute;
   width: 72px;
   height: 78px;
@@ -345,6 +373,10 @@ input:focus-visible {
   color: #b59bed;
 }
 
+/* ========================================
+   TÍTULOS E SEÇÕES
+======================================== */
+
 .section-heading {
   text-align: center;
   margin: 22px auto 34px;
@@ -359,6 +391,10 @@ input:focus-visible {
 .section-heading > p {
   margin: 0 auto;
 }
+
+/* ========================================
+   COMO JOGAR
+======================================== */
 
 .how-grid {
   display: grid;
@@ -407,6 +443,32 @@ input:focus-visible {
   margin-top: 28px;
 }
 
+/* ========================================
+   SELEÇÃO DE ATIVIDADES
+======================================== */
+
+.journey-progress {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.journey-progress-track {
+  width: 100%;
+  height: 9px;
+  background: #e5e7f5;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+#progresso-jornada {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 99px;
+  transition: width .3s ease;
+}
+
 .phase-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -423,6 +485,7 @@ input:focus-visible {
   gap: 9px;
   color: var(--ink);
   font-family: inherit;
+  transition: transform .15s, box-shadow .15s;
 }
 
 .phase-card:hover {
@@ -451,6 +514,10 @@ input:focus-visible {
   font-weight: 900;
   color: var(--primary);
 }
+
+/* ========================================
+   TELA DO JOGO
+======================================== */
 
 .game-topline {
   display: flex;
@@ -529,6 +596,10 @@ input:focus-visible {
   font-weight: 900;
 }
 
+/* ========================================
+   ALTERNATIVAS DE RESPOSTA
+======================================== */
+
 .choices {
   display: grid;
   grid-template-columns: repeat(4, minmax(80px, 1fr));
@@ -550,7 +621,7 @@ input:focus-visible {
   transition: .15s;
 }
 
-.choice:hover {
+.choice:hover:not(:disabled) {
   border-color: #aab4ff;
   background: #f8f8ff;
 }
@@ -587,6 +658,10 @@ input:focus-visible {
   font-weight: 900;
 }
 
+/* ========================================
+   CAMPO DE ESCRITA
+======================================== */
+
 .write-input {
   width: min(260px, 100%);
   border: 2px solid var(--line);
@@ -598,6 +673,10 @@ input:focus-visible {
   text-transform: uppercase;
   color: var(--ink);
 }
+
+/* ========================================
+   FEEDBACK
+======================================== */
 
 .feedback {
   max-width: 780px;
@@ -618,6 +697,10 @@ input:focus-visible {
   background: var(--red-bg);
 }
 
+/* ========================================
+   RODAPÉ DO JOGO
+======================================== */
+
 .game-footer {
   display: flex;
   justify-content: center;
@@ -625,6 +708,118 @@ input:focus-visible {
   flex-wrap: wrap;
   margin-top: 20px;
 }
+
+/* ========================================
+   ATIVIDADE 5: MONTAGEM DE PALAVRAS
+======================================== */
+
+.word-image {
+  display: block;
+  width: min(260px, 100%);
+  height: 190px;
+  object-fit: contain;
+  border-radius: 18px;
+  margin: 12px auto 20px;
+  background: #f7f8ff;
+  padding: 8px;
+  border: 1px solid var(--line);
+}
+
+.word-slots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+  min-height: 65px;
+}
+
+.letter-slot {
+  width: 48px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed #aab4ff;
+  border-radius: 12px;
+  background: var(--lavender);
+  color: var(--primary-dark);
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.letter-bank {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  margin: 15px auto;
+}
+
+/*
+  IMPORTANTE:
+  As letras selecionáveis usam .letter-choice-tile.
+  A classe .letter-tile fica reservada às letras
+  decorativas da tela inicial.
+*/
+
+.letter-choice-tile {
+  position: relative;
+  width: auto;
+  height: auto;
+  min-width: 48px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 8px 13px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  box-shadow: 0 4px 10px #252d630d;
+  transition: .15s;
+  transform: none;
+  z-index: 1;
+}
+
+.letter-choice-tile:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--lavender);
+  transform: translateY(-2px);
+}
+
+.letter-choice-tile:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.learning-example {
+  background: var(--lavender);
+  color: var(--primary-dark);
+  border-radius: 15px;
+  padding: 14px 18px;
+  margin: 12px auto;
+  max-width: 450px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.word-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ========================================
+   RESULTADOS
+======================================== */
 
 .result-hero {
   text-align: center;
@@ -695,6 +890,10 @@ input:focus-visible {
 .detail-row:last-child {
   border-bottom: 0;
 }
+
+/* ========================================
+   ÁREA DO PROFESSOR
+======================================== */
 
 .teacher-heading {
   margin-bottom: 24px;
@@ -771,6 +970,10 @@ input:focus-visible {
   font-size: 1.65rem;
 }
 
+/* ========================================
+   TABELA DE RESULTADOS
+======================================== */
+
 .table-wrap {
   overflow: auto;
   background: white;
@@ -785,7 +988,8 @@ table {
   text-align: left;
 }
 
-th, td {
+th,
+td {
   padding: 13px 15px;
   border-bottom: 1px solid var(--line);
   font-size: .87rem;
@@ -809,6 +1013,10 @@ tbody tr:last-child td {
   padding: 28px;
 }
 
+/* ========================================
+   RODAPÉ
+======================================== */
+
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -819,6 +1027,10 @@ tbody tr:last-child td {
   color: var(--muted);
   font-size: .8rem;
 }
+
+/* ========================================
+   MODAL
+======================================== */
 
 .modal {
   border: 0;
@@ -850,12 +1062,28 @@ tbody tr:last-child td {
   margin-bottom: 22px;
 }
 
+/* ========================================
+   ANIMAÇÕES
+======================================== */
+
 @keyframes rise {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+/* ========================================
+   TABLETS
+======================================== */
+
 @media (max-width: 850px) {
+
   .hero-screen {
     grid-template-columns: 1fr;
     padding: 20px 5px;
@@ -899,7 +1127,12 @@ tbody tr:last-child td {
   }
 }
 
+/* ========================================
+   CELULARES
+======================================== */
+
 @media (max-width: 560px) {
+
   .topbar {
     padding: 12px 15px;
   }
@@ -940,17 +1173,32 @@ tbody tr:last-child td {
     transform: scale(.8);
   }
 
-  .letter-tile {
+  .hero-art .letter-tile {
     width: 57px;
     height: 61px;
     font-size: 1.8rem;
     border-radius: 16px;
   }
 
-  .tile-a { left: 7%; top: 35px; }
-  .tile-b { right: 5%; top: 54px; }
-  .tile-m { left: 4%; bottom: 40px; }
-  .tile-p { right: 5%; bottom: 30px; }
+  .tile-a {
+    left: 7%;
+    top: 35px;
+  }
+
+  .tile-b {
+    right: 5%;
+    top: 54px;
+  }
+
+  .tile-m {
+    left: 4%;
+    bottom: 40px;
+  }
+
+  .tile-p {
+    right: 5%;
+    bottom: 30px;
+  }
 
   .how-grid {
     grid-template-columns: 1fr;
@@ -1024,5 +1272,32 @@ tbody tr:last-child td {
 
   .student-form .btn {
     width: 100%;
+  }
+
+  /* Montagem de palavras no celular */
+
+  .word-image {
+    height: 160px;
+  }
+
+  .letter-slot {
+    width: 40px;
+    height: 46px;
+    font-size: 1.3rem;
+  }
+
+  .letter-choice-tile {
+    min-width: 43px;
+    min-height: 47px;
+    font-size: 1.3rem;
+    padding: 7px 10px;
+  }
+
+  .letter-bank {
+    gap: 7px;
+  }
+
+  .word-slots {
+    gap: 6px;
   }
 }
