@@ -1,9 +1,8 @@
-
 (() => {
   "use strict";
 
   // ==========================================
-  // 1. CONFIGURAÇÃO DAS FASES
+  // 1. CONFIGURAÇÃO DAS ATIVIDADES
   // ==========================================
 
   const FASES = [
@@ -11,316 +10,83 @@
       id: 1,
       nome: "Aprender",
       titulo: "Conhecendo as letras",
-      emoji: "📖",
-      descricao: "Conheça os grafemas, os nomes das letras e exemplos de palavras."
+      emoji: "🌱",
+      descricao: "Conheça as 26 letras e escute suas gravações."
     },
     {
       id: 2,
       nome: "Reconhecer",
-      titulo: "Qual é a letra?",
+      titulo: "Que letra é essa?",
       emoji: "🔎",
-      descricao: "Ouça uma palavra e identifique seu som inicial."
+      descricao: "Escute o áudio e escolha a letra correspondente."
     },
     {
       id: 3,
       nome: "Associar",
-      titulo: "Sons e palavras",
+      titulo: "Letras e palavras",
       emoji: "🧩",
-      descricao: "Encontre outra palavra que começa com o mesmo som."
+      descricao: "Relacione as letras com palavras."
     },
     {
       id: 4,
       nome: "Escrever",
-      titulo: "Praticando as letras",
+      titulo: "Hora de escrever",
       emoji: "✏️",
-      descricao: "Ouça uma palavra e escreva a letra inicial."
+      descricao: "Escute e digite a letra correspondente."
     },
     {
       id: 5,
-      nome: "Montar palavras",
-      titulo: "Monte a palavra!",
-      emoji: "🧠",
-      descricao: "Observe a imagem e organize as letras para formar a palavra."
+      nome: "Desafio",
+      titulo: "Desafio das letras",
+      emoji: "🏆",
+      descricao: "Enfrente perguntas variadas com as 26 letras."
     }
   ];
 
   // ==========================================
-  // 2. BANCO DE LETRAS
+  // 2. BANCO DAS 26 LETRAS
   // ==========================================
 
-  // Grafema: representação escrita.
-  // Fonema: unidade sonora da fala.
-  //
-  // O áudio utiliza palavras completas.
-  // A pronúncia de letras isoladas pode variar
-  // conforme o contexto e a região.
+  // As gravações convertidas para MP3 ficam na pasta "Áudio do jogo".
 
   const LETRAS = [
-    { letra: "A", nome: "A", palavra: "Abelha", som: "/a/" },
-    { letra: "B", nome: "Bê", palavra: "Bola", som: "/b/" },
-    { letra: "C", nome: "Cê", palavra: "Casa", som: "/k/" },
-    { letra: "D", nome: "Dê", palavra: "Dado", som: "/d/" },
-    { letra: "E", nome: "E", palavra: "Elefante", som: "/e/" },
-    { letra: "F", nome: "Éfe", palavra: "Foca", som: "/f/" },
-    { letra: "G", nome: "Gê", palavra: "Gato", som: "/g/" },
-    {
-      letra: "H",
-      nome: "Agá",
-      palavra: "Hotel",
-      som: "Não possui som próprio nessa palavra",
-      observacao: "O H inicial de hotel não representa um som."
-    },
-    { letra: "I", nome: "I", palavra: "Ilha", som: "/i/" },
-    { letra: "J", nome: "Jota", palavra: "Janela", som: "/ʒ/" },
-    {
-      letra: "K",
-      nome: "Cá",
-      palavra: "Ketchup",
-      som: "/k/",
-      observacao: "O K aparece principalmente em palavras de outras línguas e nomes próprios."
-    },
-    { letra: "L", nome: "Éle", palavra: "Livro", som: "/l/" },
-    { letra: "M", nome: "Ême", palavra: "Mochila", som: "/m/" },
-    { letra: "N", nome: "Êne", palavra: "Navio", som: "/n/" },
-    { letra: "O", nome: "O", palavra: "Ovo", som: "/o/" },
-    { letra: "P", nome: "Pê", palavra: "Pato", som: "/p/" },
-    {
-      letra: "Q",
-      nome: "Quê",
-      palavra: "Queijo",
-      som: "/k/",
-      observacao: "Em queijo, o Q aparece junto do U."
-    },
-    {
-      letra: "R",
-      nome: "Érre",
-      palavra: "Rato",
-      som: "Som inicial de R",
-      observacao: "A pronúncia do R pode variar conforme a região."
-    },
-    { letra: "S", nome: "Ésse", palavra: "Sapo", som: "/s/" },
-    { letra: "T", nome: "Tê", palavra: "Tatu", som: "/t/" },
-    { letra: "U", nome: "U", palavra: "Uva", som: "/u/" },
-    { letra: "V", nome: "Vê", palavra: "Vaca", som: "/v/" },
-    {
-      letra: "W",
-      nome: "Dáblio",
-      palavra: "Wi-Fi",
-      som: "Depende da palavra",
-      observacao: "O W aparece em palavras estrangeiras e nomes como Wi-Fi e WhatsApp."
-    },
-    {
-      letra: "X",
-      nome: "Xis",
-      palavra: "Xícara",
-      som: "/ʃ/",
-      observacao: "A letra X pode representar sons diferentes em outras palavras."
-    },
-    {
-      letra: "Y",
-      nome: "Ípsilon",
-      palavra: "YouTube",
-      som: "Depende da palavra",
-      observacao: "O Y aparece principalmente em palavras estrangeiras e nomes próprios."
-    },
-    { letra: "Z", nome: "Zê", palavra: "Zebra", som: "/z/" }
+    { letra: "A", fala: "Á", palavra: "Abelha", emoji: "🐝" },
+    { letra: "B", fala: "Bê", palavra: "Bola", emoji: "⚽" },
+    { letra: "C", fala: "Cê", palavra: "Casa", emoji: "🏠" },
+    { letra: "D", fala: "Dê", palavra: "Dado", emoji: "🎲" },
+    { letra: "E", fala: "É", palavra: "Elefante", emoji: "🐘" },
+    { letra: "F", fala: "Éfe", palavra: "Faca", emoji: "🔪" },
+    { letra: "G", fala: "Gê", palavra: "Gato", emoji: "🐱" },
+    { letra: "H", fala: "Agá", palavra: "Hipopótamo", emoji: "🦛" },
+    { letra: "I", fala: "I", palavra: "Igreja", emoji: "⛪" },
+    { letra: "J", fala: "Jota", palavra: "Jacaré", emoji: "🐊" },
+    { letra: "K", fala: "Cá", palavra: "Kiwi", emoji: "🥝" },
+    { letra: "L", fala: "Éle", palavra: "Leão", emoji: "🦁" },
+    { letra: "M", fala: "Ême", palavra: "Macaco", emoji: "🐒" },
+    { letra: "N", fala: "Êne", palavra: "Navio", emoji: "🚢" },
+    { letra: "O", fala: "Ó", palavra: "Ovo", emoji: "🥚" },
+    { letra: "P", fala: "Pê", palavra: "Pato", emoji: "🦆" },
+    { letra: "Q", fala: "Quê", palavra: "Queijo", emoji: "🧀" },
+    { letra: "R", fala: "Érre", palavra: "Rato", emoji: "🐭" },
+    { letra: "S", fala: "Ésse", palavra: "Sapo", emoji: "🐸" },
+    { letra: "T", fala: "Tê", palavra: "Tartaruga", emoji: "🐢" },
+    { letra: "U", fala: "U", palavra: "Uva", emoji: "🍇" },
+    { letra: "V", fala: "Vê", palavra: "Vaca", emoji: "🐄" },
+    { letra: "W", fala: "Dáblio", palavra: "Wi-fi", emoji: "🛜" },
+    { letra: "X", fala: "Xis", palavra: "Xícara", emoji: "☕" },
+    { letra: "Y", fala: "Ípsilon", palavra: "Yoga", emoji: "🧘" },
+    { letra: "Z", fala: "Zê", palavra: "Zebra", emoji: "🦓" }
   ];
 
   // ==========================================
-  // 3. BANCO DE PRÁTICA
-  // ==========================================
-
-  // Nesta parte usamos exemplos com relações
-  // iniciais mais simples para as atividades.
-
-  const PRATICA = [
-    {
-      letra: "A",
-      palavra: "Abelha",
-      som: "/a/",
-      associacao: "Avião"
-    },
-    {
-      letra: "B",
-      palavra: "Bola",
-      som: "/b/",
-      associacao: "Banana"
-    },
-    {
-      letra: "C",
-      palavra: "Casa",
-      som: "/k/",
-      associacao: "Cama"
-    },
-    {
-      letra: "D",
-      palavra: "Dado",
-      som: "/d/",
-      associacao: "Doce"
-    },
-    {
-      letra: "F",
-      palavra: "Foca",
-      som: "/f/",
-      associacao: "Fita"
-    },
-    {
-      letra: "G",
-      palavra: "Gato",
-      som: "/g/",
-      associacao: "Galo"
-    },
-    {
-      letra: "J",
-      palavra: "Janela",
-      som: "/ʒ/",
-      associacao: "Jogo"
-    },
-    {
-      letra: "L",
-      palavra: "Livro",
-      som: "/l/",
-      associacao: "Lápis"
-    },
-    {
-      letra: "M",
-      palavra: "Mochila",
-      som: "/m/",
-      associacao: "Mesa"
-    },
-    {
-      letra: "N",
-      palavra: "Navio",
-      som: "/n/",
-      associacao: "Nariz"
-    },
-    {
-      letra: "P",
-      palavra: "Pato",
-      som: "/p/",
-      associacao: "Panela"
-    },
-    {
-      letra: "S",
-      palavra: "Sapo",
-      som: "/s/",
-      associacao: "Suco"
-    },
-    {
-      letra: "T",
-      palavra: "Tatu",
-      som: "/t/",
-      associacao: "Tomate"
-    },
-    {
-      letra: "V",
-      palavra: "Vaca",
-      som: "/v/",
-      associacao: "Vestido"
-    },
-    {
-      letra: "Z",
-      palavra: "Zebra",
-      som: "/z/",
-      associacao: "Zero"
-    }
-  ];
-
-  // ==========================================
-  // 4. BANCO DE PALAVRAS DA FASE 5
-  // ==========================================
-
-  // As imagens são carregadas pela internet.
-  // Caso uma imagem não carregue, o texto alternativo
-  // continua identificando a atividade.
-
-  const PALAVRAS = [
-    {
-      palavra: "BOLA",
-      imagem: "soccer ball",
-      descricao: "Uma bola"
-    },
-    {
-      palavra: "CASA",
-      imagem: "small house",
-      descricao: "Uma casa"
-    },
-    {
-      palavra: "DADO",
-      imagem: "dice",
-      descricao: "Um dado"
-    },
-    {
-      palavra: "GATO",
-      imagem: "cat",
-      descricao: "Um gato"
-    },
-    {
-      palavra: "LIVRO",
-      imagem: "book",
-      descricao: "Um livro"
-    },
-    {
-      palavra: "MESA",
-      imagem: "wooden table",
-      descricao: "Uma mesa"
-    },
-    {
-      palavra: "PATO",
-      imagem: "duck",
-      descricao: "Um pato"
-    },
-    {
-      palavra: "SAPO",
-      imagem: "frog",
-      descricao: "Um sapo"
-    },
-    {
-      palavra: "TATU",
-      imagem: "armadillo",
-      descricao: "Um tatu"
-    },
-    {
-      palavra: "UVA",
-      imagem: "grapes",
-      descricao: "Um cacho de uvas"
-    },
-    {
-      palavra: "VACA",
-      imagem: "cow",
-      descricao: "Uma vaca"
-    },
-    {
-      palavra: "BANANA",
-      imagem: "banana",
-      descricao: "Uma banana"
-    },
-    {
-      palavra: "MOCHILA",
-      imagem: "school backpack",
-      descricao: "Uma mochila"
-    },
-    {
-      palavra: "TOMATE",
-      imagem: "tomato",
-      descricao: "Um tomate"
-    },
-    {
-      palavra: "FOCA",
-      imagem: "seal animal",
-      descricao: "Uma foca"
-    }
-  ];
-
-  // ==========================================
-  // 5. ARMAZENAMENTO
+  // 3. ARMAZENAMENTO
   // ==========================================
 
   const STORAGE_KEY = "jogoFonemasResultadosV12";
   const PROGRESS_KEY = "jogoFonemasProgressoV12";
   const NAME_KEY = "jogoFonemasNomeAlunoV12";
 
-  const $ = (id) => document.getElementById(id);
+  const $ = id => document.getElementById(id);
 
   const screens = [
     "tela-inicial",
@@ -332,31 +98,29 @@
   ];
 
   // ==========================================
-  // 6. VARIÁVEIS DO JOGO
+  // 4. VARIÁVEIS
   // ==========================================
 
   let faseAtual = 1;
   let indice = 0;
-
   let perguntasAtuais = [];
   let selecao = null;
   let respondida = false;
+  let tipoPergunta = "audio";
+  let audioAtual = null;
+  let leituraAtual = null;
 
   let acertosPartida = 0;
   let errosPartida = 0;
 
   let nomeAluno = localStorage.getItem(NAME_KEY) || "";
 
-  // Variáveis da montagem de palavras.
-  let letrasDisponiveis = [];
-  let letrasMontadas = [];
-
   // ==========================================
-  // 7. NAVEGAÇÃO
+  // 5. NAVEGAÇÃO
   // ==========================================
 
   function mostrarTela(id) {
-    screens.forEach((screenId) => {
+    screens.forEach(screenId => {
       $(screenId).classList.toggle(
         "hidden",
         screenId !== id
@@ -383,54 +147,89 @@
   }
 
   // ==========================================
-  // 8. ÁUDIO
+  // 6. ÁUDIOS GRAVADOS
   // ==========================================
 
-  function falarTexto(texto) {
+  function caminhoAudio(item) {
+    const nomesEspeciais = {
+      H: "Explicação do som H.mp3",
+      M: "M-1.mp3",
+      U: "Uu.mp3",
+      W: "W(improviso).mp3"
+    };
+
+    const arquivo = nomesEspeciais[item.letra] || `${item.letra}.mp3`;
+
+    return encodeURI(`Áudio do jogo/${arquivo}`);
+  }
+
+  function pararAudio() {
+    if (audioAtual) {
+      audioAtual.pause();
+      audioAtual.currentTime = 0;
+      audioAtual = null;
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function reproduzirAudio(item) {
+    pararAudio();
+
+    const caminho = caminhoAudio(item);
+    const audio = new Audio(caminho);
+
+    audioAtual = audio;
+
+    audio.addEventListener("error", () => {
+      if (audioAtual === audio) {
+        audioAtual = null;
+
+        mostrarFeedback(
+          `Não foi possível carregar a gravação da letra ${item.letra}. Verifique o arquivo ${caminho}.`,
+          false
+        );
+      }
+    }, { once: true });
+
+    audio.play().catch(() => {
+      mostrarFeedback(
+        "Não foi possível reproduzir o áudio. Tente tocar novamente.",
+        false
+      );
+    });
+  }
+
+  function lerTexto(texto) {
     if (!("speechSynthesis" in window)) {
-      abrirModal(
-        "Áudio indisponível",
-        "Seu navegador não oferece suporte à voz sintetizada."
+      mostrarFeedback(
+        "Este navegador não oferece suporte à leitura em voz alta.",
+        false
       );
       return;
     }
 
     window.speechSynthesis.cancel();
 
-    const fala = new SpeechSynthesisUtterance(texto);
-
-    fala.lang = "pt-BR";
-    fala.rate = 0.85;
-    fala.pitch = 1;
-
-    const vozes = window.speechSynthesis.getVoices();
-
-    const vozPortugues = vozes.find((voz) =>
-      voz.lang &&
-      voz.lang.toLowerCase().startsWith("pt-br")
-    ) || vozes.find((voz) =>
-      voz.lang &&
-      voz.lang.toLowerCase().startsWith("pt")
-    );
-
-    if (vozPortugues) {
-      fala.voice = vozPortugues;
-    }
-
-    window.speechSynthesis.speak(fala);
+    leituraAtual = new SpeechSynthesisUtterance(texto);
+    leituraAtual.lang = "pt-BR";
+    leituraAtual.rate = 0.82;
+    window.speechSynthesis.speak(leituraAtual);
   }
 
-  function reproduzirAudio(item) {
-    if (!item) return;
+  function lerPerguntaAtual() {
+    const titulo = $("conteudo-pergunta")
+      ?.querySelector(".question-title");
 
-    // Sempre falamos a palavra completa.
-    // Não tratamos o nome da letra como fonema.
+    if (!titulo) return;
 
-    falarTexto(item.palavra);
+    lerTexto(`Pergunta: ${titulo.textContent.replace(/\s+/g, " ").trim()}`);
   }
 
   // ==========================================
-  // 9. FUNÇÕES AUXILIARES
+  // 7. FUNÇÕES AUXILIARES
   // ==========================================
 
   function embaralhar(lista) {
@@ -439,13 +238,23 @@
     for (let i = copia.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
 
-      [copia[i], copia[j]] = [
-        copia[j],
-        copia[i]
-      ];
+      [copia[i], copia[j]] = [copia[j], copia[i]];
     }
 
     return copia;
+  }
+
+  function escapar(texto) {
+    return String(texto).replace(
+      /[&<>"']/g,
+      caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[caractere]
+    );
   }
 
   function lerResultados() {
@@ -462,13 +271,9 @@
     try {
       return JSON.parse(
         localStorage.getItem(PROGRESS_KEY)
-      ) || {
-        concluidas: []
-      };
+      ) || { concluidas: [] };
     } catch {
-      return {
-        concluidas: []
-      };
+      return { concluidas: [] };
     }
   }
 
@@ -485,63 +290,19 @@
     );
   }
 
-  function escapar(texto) {
-    return String(texto).replace(
-      /[&<>"']/g,
-      caractere => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[caractere]
-    );
-  }
-
-  function imagemPalavra(item, tamanho = 320) {
-    const busca = encodeURIComponent(item.imagem);
-
-    const url =
-      `https://loremflickr.com/${tamanho}/${tamanho}/${busca}`;
-
-    return `
-      <div class="word-image">
-        <img
-          src="${url}"
-          alt="${escapar(item.descricao)}"
-          loading="lazy"
-          onerror="
-            this.style.display='none';
-            this.parentElement.classList.add('image-fallback');
-          "
-        >
-        <span class="image-fallback-text">
-          ${escapar(item.descricao)}
-        </span>
-      </div>
-    `;
-  }
-
   // ==========================================
-  // 10. SELEÇÃO DAS FASES
+  // 8. SELEÇÃO DAS ATIVIDADES
   // ==========================================
 
   function renderizarFases() {
     const progresso = progressoSalvo();
 
-    $("lista-fases").innerHTML = FASES.map((fase) => {
-      const concluida =
-        progresso.concluidas.includes(fase.id);
+    $("lista-fases").innerHTML = FASES.map(fase => {
+      const concluida = progresso.concluidas.includes(fase.id);
 
       return `
-        <button
-          class="phase-card"
-          data-fase="${fase.id}"
-          type="button"
-        >
-          <span class="phase-emoji">
-            ${fase.emoji}
-          </span>
+        <button class="phase-card" data-fase="${fase.id}">
+          <span class="phase-emoji">${fase.emoji}</span>
 
           <h3>${fase.id}. ${fase.nome}</h3>
 
@@ -556,119 +317,113 @@
 
     $("lista-fases")
       .querySelectorAll("[data-fase]")
-      .forEach((botao) => {
+      .forEach(botao => {
         botao.addEventListener("click", () => {
           iniciarFase(Number(botao.dataset.fase));
         });
       });
-
-    const concluidas = progresso.concluidas.length;
-
-    $("progresso-jornada").innerHTML = `
-      <div class="progress-info">
-        <span>Seu progresso</span>
-        <strong>${concluidas} de 5 atividades concluídas</strong>
-      </div>
-
-      <div class="question-progress">
-        <div style="width:${(concluidas / 5) * 100}%"></div>
-      </div>
-    `;
   }
 
   // ==========================================
-  // 11. INICIAR UMA FASE
+  // 9. INICIAR ATIVIDADE
   // ==========================================
 
   function iniciarFase(id) {
+    pararAudio();
+
     faseAtual = id;
     indice = 0;
-
     selecao = null;
     respondida = false;
 
     acertosPartida = 0;
     errosPartida = 0;
 
-    letrasDisponiveis = [];
-    letrasMontadas = [];
-
-    if (faseAtual === 1) {
-      perguntasAtuais = embaralhar(LETRAS);
-    } else if (faseAtual === 2 || faseAtual === 4) {
-      perguntasAtuais = embaralhar(PRATICA);
-    } else if (faseAtual === 3) {
-      perguntasAtuais = embaralhar(PRATICA);
-    } else {
-      perguntasAtuais = embaralhar(PALAVRAS);
-    }
+    // Todas as atividades apresentam as letras na ordem do alfabeto.
+    perguntasAtuais = [...LETRAS];
 
     mostrarTela("tela-jogo");
     renderizarPergunta();
   }
 
   // ==========================================
-  // 12. ALTERNATIVAS DE LETRAS
+  // 10. ALTERNATIVAS
   // ==========================================
 
-  function construirAlternativasLetras(item) {
-    const outras = embaralhar(
-      PRATICA.filter(
-        opcao => opcao.letra !== item.letra
-      )
+  function construirAlternativas(item, tipo) {
+    let alternativas;
+
+    if (tipo === "palavra") {
+      const distratoras = embaralhar(
+        LETRAS.filter(letra => letra.letra !== item.letra)
+      ).slice(0, 3);
+
+      alternativas = embaralhar([
+        item,
+        ...distratoras
+      ]);
+
+      return `
+        <div class="choices">
+          ${alternativas.map(opcao => `
+            <button
+              class="choice ${selecao === opcao.letra ? "selected" : ""}"
+              data-resposta="${opcao.letra}"
+              aria-label="${opcao.letra}: ${opcao.palavra}"
+            >
+              <span class="word-choice">
+                <span class="word-picture">${opcao.emoji}</span>
+                <span class="word-name">${opcao.palavra}</span>
+              </span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    const outrasLetras = embaralhar(
+      LETRAS.filter(letra => letra.letra !== item.letra)
     ).slice(0, 3);
 
-    const alternativas = embaralhar([
-      item.letra,
-      ...outras.map(opcao => opcao.letra)
+    alternativas = embaralhar([
+      item,
+      ...outrasLetras
     ]);
 
     return `
       <div class="choices">
-        ${alternativas.map(letra => `
-          <button
-            class="choice ${selecao === letra ? "selected" : ""}"
-            data-resposta="${letra}"
-            type="button"
-          >
-            ${letra}
-          </button>
-        `).join("")}
-      </div>
-    `;
-  }
-
-  // ==========================================
-  // 13. ALTERNATIVAS DE PALAVRAS
-  // ==========================================
-
-  function construirAlternativasPalavras(item) {
-    const outras = embaralhar(
-      PRATICA.filter(
-        opcao => opcao.letra !== item.letra
-      )
-    ).slice(0, 3);
-
-    const alternativas = embaralhar([
-      {
-        palavra: item.associacao,
-        correta: true
-      },
-      ...outras.map(opcao => ({
-        palavra: opcao.associacao,
-        correta: false
-      }))
-    ]);
-
-    return `
-      <div class="choices word-choices">
         ${alternativas.map(opcao => `
           <button
-            class="choice"
-            data-resposta="${escapar(opcao.palavra)}"
-            type="button"
+            class="choice ${selecao === opcao.letra ? "selected" : ""}"
+            data-resposta="${opcao.letra}"
+            aria-label="Letra ${opcao.letra}"
           >
-            ${escapar(opcao.palavra)}
+            ${opcao.letra}
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function construirOpcoesDeAudio(item) {
+    const outrasOpcoes = embaralhar(
+      LETRAS.filter(letra => letra.letra !== item.letra)
+    ).slice(0, 3);
+
+    const opcoes = embaralhar([item, ...outrasOpcoes]);
+
+    return `
+      <div class="audio-choices">
+        ${opcoes.map((opcao, indiceOpcao) => `
+          <button
+            class="choice audio-choice ${selecao === opcao.letra ? "selected" : ""}"
+            type="button"
+            data-resposta="${opcao.letra}"
+            data-opcao-audio="${opcao.letra}"
+            aria-label="Ouvir opção ${indiceOpcao + 1} e selecioná-la"
+          >
+            <span aria-hidden="true">🔊</span>
+            <strong>Opção ${indiceOpcao + 1}</strong>
           </button>
         `).join("")}
       </div>
@@ -676,136 +431,12 @@
   }
 
   // ==========================================
-  // 14. MONTAGEM DE PALAVRAS
-  // ==========================================
-
-  function prepararLetras(item) {
-    const palavra = item.palavra.split("");
-
-    const extras = embaralhar(
-      "ABCDEFLMNOPRSTUV"
-        .split("")
-        .filter(letra => !palavra.includes(letra))
-    ).slice(0, 3);
-
-    letrasDisponiveis = embaralhar([
-      ...palavra,
-      ...extras
-    ].map((letra, id) => ({
-      id,
-      letra
-    })));
-
-    letrasMontadas = [];
-  }
-
-  function renderizarMontagem(item) {
-    const area = $("area-montagem");
-
-    if (!area) return;
-
-    const palavra = item.palavra.split("");
-
-    const espacos = palavra.map((letra, posicao) => {
-      const indiceSelecionado = letrasMontadas[posicao];
-
-      const valor = indiceSelecionado !== undefined
-        ? letrasDisponiveis[indiceSelecionado].letra
-        : "";
-
-      return `
-        <button
-          type="button"
-          class="letter-slot ${valor ? "filled" : ""}"
-          data-slot="${posicao}"
-          aria-label="Espaço ${posicao + 1}"
-        >
-          ${valor || "_"}
-        </button>
-      `;
-    }).join("");
-
-    const banco = letrasDisponiveis.map((itemLetra, posicao) => {
-      const usada = letrasMontadas.includes(posicao);
-
-      return `
-        <button
-          type="button"
-          class="letter-tile ${usada ? "used" : ""}"
-          data-letra-index="${posicao}"
-          ${usada ? "disabled" : ""}
-        >
-          ${itemLetra.letra}
-        </button>
-      `;
-    }).join("");
-
-    area.innerHTML = `
-      <div class="word-slots">
-        ${espacos}
-      </div>
-
-      <p class="letter-instruction">
-        Selecione as letras na ordem correta.
-      </p>
-
-      <div class="letter-bank">
-        ${banco}
-      </div>
-
-      <button
-        type="button"
-        class="btn btn-ghost"
-        id="btn-limpar-palavra"
-      >
-        Limpar letras
-      </button>
-    `;
-
-    area.querySelectorAll("[data-letra-index]").forEach((botao) => {
-      botao.addEventListener("click", () => {
-        if (respondida) return;
-
-        const posicao = Number(botao.dataset.letraIndex);
-
-        if (letrasMontadas.length >= palavra.length) return;
-
-        if (letrasMontadas.includes(posicao)) return;
-
-        letrasMontadas.push(posicao);
-
-        renderizarMontagem(item);
-      });
-    });
-
-    area.querySelectorAll("[data-slot]").forEach((botao) => {
-      botao.addEventListener("click", () => {
-        if (respondida) return;
-
-        const posicao = Number(botao.dataset.slot);
-
-        if (letrasMontadas[posicao] === undefined) return;
-
-        letrasMontadas.splice(posicao, 1);
-
-        renderizarMontagem(item);
-      });
-    });
-
-    $("btn-limpar-palavra").addEventListener("click", () => {
-      if (respondida) return;
-
-      letrasMontadas = [];
-
-      renderizarMontagem(item);
-    });
-  }
-
-  // ==========================================
-  // 15. MOSTRAR UMA PERGUNTA
+  // 11. MONTAR PERGUNTA
   // ==========================================
 
   function renderizarPergunta() {
+    pararAudio();
+
     const item = perguntasAtuais[indice];
     const fase = FASES[faseAtual - 1];
 
@@ -818,11 +449,6 @@
     $("pergunta-contador").textContent =
       `Atividade ${indice + 1} de ${perguntasAtuais.length}`;
 
-    $("tentativas-label").textContent =
-      faseAtual === 5
-        ? "Monte a palavra"
-        : "Pode tentar novamente";
-
     $("barra-progresso").style.width =
       `${(indice / perguntasAtuais.length) * 100}%`;
 
@@ -832,107 +458,111 @@
     $("btn-verificar").classList.remove("hidden");
     $("btn-proxima").classList.add("hidden");
 
-    // O botão de áudio não revela a resposta
-    // da atividade de montagem de palavras.
-    $("btn-ouvir").classList.toggle("hidden", faseAtual === 5);
+    if (faseAtual === 1) {
+      $("btn-verificar").classList.add("hidden");
+    }
+
+    $("btn-ouvir").classList.add("hidden");
 
     let conteudo = "";
 
+    // ------------------------------------------
     // FASE 1: APRENDER
+    // ------------------------------------------
+
     if (faseAtual === 1) {
       conteudo = `
-        <span class="question-kicker">Conheça o grafema</span>
+        <span class="question-kicker">Conhecendo o alfabeto</span>
 
         <h2 class="question-title">
-          Vamos conhecer esta letra?
+          Esta é a letra ${item.letra}!
         </h2>
 
         <div class="big-letter">${item.letra}</div>
 
-        <div class="learning-example">
-          <h3>Nome da letra: ${item.nome}</h3>
+        <button class="sound-button" data-ouvir-item>
+          Ouvir gravação da letra ${item.letra}
+        </button>
 
+        <div class="concept-note">
+          <strong>Você sabia?</strong>
           <p>
-            Palavra de exemplo:
-            <strong>${item.palavra}</strong>
+            A letra é a representação escrita.
+            O fonema é a unidade sonora da fala.
+            Uma mesma letra pode representar sons diferentes,
+            dependendo da palavra.
           </p>
-
-          <p>
-            Som inicial:
-            <strong>${item.som}</strong>
-          </p>
-
-          ${
-            item.observacao
-              ? `<p class="learning-note">${item.observacao}</p>`
-              : ""
-          }
         </div>
 
-        <button class="sound-button" data-ouvir-item>
-          🔊 Ouvir a palavra
-        </button>
-
-        <p>
-          Observe a letra e escute a palavra.
-        </p>
+        <p>Escute a gravação e observe a letra.</p>
 
         <button class="btn btn-primary" id="btn-aprendi">
-          Aprendi esta letra →
+          Próxima letra →
         </button>
       `;
+
+      tipoPergunta = "aprender";
     }
 
+    // ------------------------------------------
     // FASE 2: RECONHECER
+    // ------------------------------------------
+
     else if (faseAtual === 2) {
       conteudo = `
         <span class="question-kicker">Escute com atenção</span>
 
         <h2 class="question-title">
-          Qual grafema representa o som inicial da palavra?
+          Qual letra corresponde à gravação?
         </h2>
 
         <button class="sound-button" data-ouvir-item>
-          🔊 Ouvir palavra
+          Ouvir gravação
         </button>
 
-        ${construirAlternativasLetras(item)}
+        ${construirAlternativas(item, "letra")}
       `;
+
+      tipoPergunta = "audio";
     }
 
+    // ------------------------------------------
     // FASE 3: ASSOCIAR
+    // ------------------------------------------
+
     else if (faseAtual === 3) {
       conteudo = `
-        <span class="question-kicker">Sons e palavras</span>
+        <span class="question-kicker">Letras e palavras</span>
 
         <h2 class="question-title">
-          Qual outra palavra começa com o mesmo som inicial?
+          Qual palavra começa com a letra
+          <span style="color:var(--primary)">${item.letra}</span>?
         </h2>
 
-        <div class="word-prompt">
-          <p>Palavra de referência:</p>
-          <strong>${item.palavra}</strong>
-        </div>
+        <div class="big-letter">${item.letra}</div>
 
-        <button class="sound-button" data-ouvir-item>
-          🔊 Ouvir palavra
-        </button>
+        <p>Observe as figuras e escolha a palavra correta.</p>
 
-        ${construirAlternativasPalavras(item)}
+        ${construirAlternativas(item, "palavra")}
       `;
+
+      tipoPergunta = "palavra";
     }
 
+    // ------------------------------------------
     // FASE 4: ESCREVER
+    // ------------------------------------------
+
     else if (faseAtual === 4) {
       conteudo = `
         <span class="question-kicker">Pratique a escrita</span>
 
         <h2 class="question-title">
-          Digite o grafema que representa o som inicial.
+          Escute a gravação e digite a letra.
         </h2>
 
         <button class="sound-button" data-ouvir-item>
-          🔊 Ouvir palavra
+          Ouvir gravação
         </button>
 
         <input
@@ -941,48 +571,76 @@
           maxlength="1"
           autocomplete="off"
           autocapitalize="characters"
-          aria-label="Digite a letra inicial"
+          aria-label="Digite a letra"
           placeholder="?"
         />
       `;
+
+      tipoPergunta = "escrita";
     }
 
-    // FASE 5: MONTE A PALAVRA
+    // ------------------------------------------
+    // FASE 5: DESAFIO FINAL
+    // ------------------------------------------
+
     else {
-      prepararLetras(item);
+      tipoPergunta = "audio";
 
       conteudo = `
         <span class="question-kicker">Desafio final</span>
 
         <h2 class="question-title">
-          Qual é o nome dessa figura?
+          Qual áudio corresponde à letra
+          <span style="color:var(--primary)">${item.letra}</span>?
         </h2>
 
-        ${imagemPalavra(item, 360)}
+        <div class="big-letter" aria-label="Letra ${item.letra}">
+          ${item.letra}
+        </div>
 
-        <div id="area-montagem"></div>
+        <p>Ouça as quatro opções e escolha o verdadeiro áudio desta letra.</p>
+        ${construirOpcoesDeAudio(item)}
       `;
     }
 
     $("conteudo-pergunta").innerHTML = conteudo;
 
-    // Configura a montagem de palavras.
-    if (faseAtual === 5) {
-      renderizarMontagem(item);
+    // Botão geral para repetir o áudio.
+    const botaoAudio = $("conteudo-pergunta")
+      .querySelector("[data-ouvir-item]");
+
+    if (botaoAudio) {
+      botaoAudio.addEventListener("click", () => {
+        reproduzirAudio(item);
+      });
+
+      $("btn-ouvir").classList.remove("hidden");
     }
 
     // Seleção das alternativas.
     $("conteudo-pergunta")
       .querySelectorAll("[data-resposta]")
-      .forEach((botao) => {
+      .forEach(botao => {
         botao.addEventListener("click", () => {
           if (respondida) return;
 
           selecao = botao.dataset.resposta;
 
+          const opcaoAudio = botao.dataset.opcaoAudio;
+
+          if (opcaoAudio) {
+            const itemOpcao = LETRAS.find(
+              letra => letra.letra === opcaoAudio
+            );
+
+            if (itemOpcao) {
+              reproduzirAudio(itemOpcao);
+            }
+          }
+
           $("conteudo-pergunta")
             .querySelectorAll("[data-resposta]")
-            .forEach((outro) => {
+            .forEach(outro => {
               outro.classList.toggle(
                 "selected",
                 outro === botao
@@ -991,17 +649,7 @@
         });
       });
 
-    // Botão para ouvir a palavra.
-    const botaoAudio = $("conteudo-pergunta")
-      .querySelector("[data-ouvir-item]");
-
-    if (botaoAudio) {
-      botaoAudio.addEventListener("click", () => {
-        reproduzirAudio(item);
-      });
-    }
-
-    // Fase 1: concluir apresentação.
+    // Botão de aprendizagem.
     const botaoAprendi = $("btn-aprendi");
 
     if (botaoAprendi) {
@@ -1012,7 +660,7 @@
         acertosPartida++;
 
         mostrarFeedback(
-          `Muito bem! Você conheceu a letra ${item.letra} e a palavra ${item.palavra}.`,
+          `Muito bem! Você conheceu a letra ${item.letra}.`,
           true
         );
 
@@ -1021,11 +669,11 @@
       });
     }
 
-    // Permitir Enter no campo de escrita.
+    // Campo de escrita.
     const campo = $("resposta-digitada");
 
     if (campo) {
-      campo.addEventListener("keydown", (evento) => {
+      campo.addEventListener("keydown", evento => {
         if (evento.key === "Enter") {
           verificarResposta();
         }
@@ -1034,37 +682,36 @@
       campo.focus();
     }
 
-    // Áudio automático na fase 1.
+    // Reprodução automática na aprendizagem.
     if (faseAtual === 1) {
       reproduzirAudio(item);
     }
   }
 
   // ==========================================
-  // 16. FEEDBACK
+  // 12. FEEDBACK
   // ==========================================
 
   function mostrarFeedback(texto, sucesso) {
     const caixa = $("feedback");
 
     caixa.textContent = texto;
-
     caixa.className =
       `feedback ${sucesso ? "success" : "error"}`;
   }
 
-  function marcarAlternativa(valor, classe) {
+  function marcarAlternativa(letra, classe) {
     $("conteudo-pergunta")
       .querySelectorAll("[data-resposta]")
-      .forEach((botao) => {
-        if (botao.dataset.resposta === valor) {
+      .forEach(botao => {
+        if (botao.dataset.resposta === letra) {
           botao.classList.add(classe);
         }
       });
   }
 
   // ==========================================
-  // 17. VERIFICAR RESPOSTAS
+  // 13. VERIFICAR RESPOSTA
   // ==========================================
 
   function verificarResposta() {
@@ -1073,132 +720,72 @@
     const item = perguntasAtuais[indice];
 
     let resposta = selecao;
-    let correta = false;
 
-    // FASE 4: RESPOSTA DIGITADA
-    if (faseAtual === 4) {
+    if (tipoPergunta === "escrita") {
       resposta = (
         $("resposta-digitada")?.value || ""
       ).trim().toUpperCase();
-
-      if (!resposta) {
-        mostrarFeedback(
-          "Digite uma letra antes de conferir.",
-          false
-        );
-        return;
-      }
-
-      correta = resposta === item.letra;
     }
 
-    // FASE 5: MONTAGEM DA PALAVRA
-    else if (faseAtual === 5) {
-      resposta = letrasMontadas
-        .map(posicao => letrasDisponiveis[posicao].letra)
-        .join("");
+    if (!resposta) {
+      mostrarFeedback(
+        tipoPergunta === "escrita"
+          ? "Digite uma letra antes de conferir."
+          : "Escolha uma resposta para continuar.",
+        false
+      );
 
-      if (resposta.length !== item.palavra.length) {
-        mostrarFeedback(
-          "Ainda faltam letras! Complete todos os espaços.",
-          false
-        );
-        return;
-      }
-
-      correta = resposta === item.palavra;
+      return;
     }
 
-    // FASE 3: ASSOCIAÇÃO
-    else if (faseAtual === 3) {
-      if (!resposta) {
-        mostrarFeedback(
-          "Escolha uma palavra antes de conferir.",
-          false
-        );
-        return;
-      }
-
-      correta = resposta === item.associacao;
-    }
-
-    // FASE 2: RECONHECIMENTO
-    else {
-      if (!resposta) {
-        mostrarFeedback(
-          "Escolha uma letra antes de conferir.",
-          false
-        );
-        return;
-      }
-
-      correta = resposta === item.letra;
-    }
+    const correta = resposta === item.letra;
 
     if (correta) {
       respondida = true;
       acertosPartida++;
 
-      let mensagem = "Muito bem! Você acertou!";
+      const mensagens = [
+        "Muito bem! Você acertou!",
+        "Excelente! Resposta correta!",
+        "Isso mesmo! Você encontrou a letra!",
+        "Parabéns! Continue assim!"
+      ];
 
-      if (faseAtual === 5) {
-        mensagem = `Parabéns! Você formou a palavra ${item.palavra}!`;
-      } else if (faseAtual === 3) {
-        mensagem = `Isso mesmo! ${item.associacao} começa com o mesmo som inicial de ${item.palavra}.`;
-      } else {
-        mensagem = `Muito bem! A palavra ${item.palavra} começa com o grafema ${item.letra}.`;
-      }
+      const mensagem =
+        mensagens[Math.floor(Math.random() * mensagens.length)];
 
       mostrarFeedback(mensagem, true);
 
-      if (faseAtual === 4) {
-        $("resposta-digitada").disabled = true;
-      }
-
-      $("conteudo-pergunta")
-        .querySelectorAll("button")
-        .forEach((botao) => {
-          botao.disabled = true;
-        });
+      marcarAlternativa(item.letra, "correct");
 
       $("btn-verificar").classList.add("hidden");
       $("btn-proxima").classList.remove("hidden");
-
     } else {
       errosPartida++;
 
-      if (faseAtual === 5) {
-        mostrarFeedback(
-          "Ainda não! Observe as letras e tente organizar novamente.",
-          false
-        );
-      } else {
-        mostrarFeedback(
-          "Quase! Escute novamente e tente mais uma vez.",
-          false
-        );
-      }
+      mostrarFeedback(
+        "Não foi dessa vez! Tente novamente.",
+        false
+      );
 
-      if (faseAtual === 2) {
+      if (tipoPergunta !== "escrita") {
         marcarAlternativa(resposta, "wrong");
       }
 
-      if (faseAtual === 3) {
-        marcarAlternativa(resposta, "wrong");
-      }
-
-      if (faseAtual !== 5) {
+      if (tipoPergunta === "audio") {
         reproduzirAudio(item);
       }
     }
   }
 
   // ==========================================
-  // 18. PRÓXIMA PERGUNTA
+  // 14. PRÓXIMA PERGUNTA
   // ==========================================
 
   function proximaPergunta() {
     if (!respondida) return;
+
+    pararAudio();
 
     indice++;
 
@@ -1210,18 +797,19 @@
   }
 
   // ==========================================
-  // 19. FINALIZAR FASE
+  // 15. FINALIZAR ATIVIDADE
   // ==========================================
 
   function finalizarFase() {
+    pararAudio();
     salvarProgresso();
 
-    const totalRespostas =
+    const totalTentativas =
       acertosPartida + errosPartida;
 
-    const precisao = totalRespostas
+    const precisao = totalTentativas
       ? Math.round(
-          (acertosPartida / totalRespostas) * 100
+          (acertosPartida / totalTentativas) * 100
         )
       : 0;
 
@@ -1248,19 +836,17 @@
     $("resultado-titulo").textContent =
       acertosPartida === perguntasAtuais.length
         ? "Parabéns! Você conseguiu!"
-        : "Muito bem por chegar até aqui!";
+        : "Atividade concluída!";
 
     $("resultado-mensagem").textContent =
-      faseAtual === 5
-        ? "Você concluiu o desafio de montar palavras!"
-        : `Você concluiu a atividade ${faseAtual}: ${FASES[faseAtual - 1].nome}.`;
+      `Você terminou a atividade "${FASES[faseAtual - 1].nome}". Continue praticando!`;
 
     $("resultado-acertos").textContent = acertosPartida;
     $("resultado-erros").textContent = errosPartida;
     $("resultado-percentual").textContent = `${precisao}%`;
 
     $("resultado-detalhe").innerHTML = `
-      <h3>Resumo desta atividade</h3>
+      <h3>Resumo da atividade</h3>
 
       <div class="detail-row">
         <span>Atividade</span>
@@ -1268,8 +854,13 @@
       </div>
 
       <div class="detail-row">
-        <span>Questões concluídas</span>
+        <span>Letras trabalhadas</span>
         <strong>${perguntasAtuais.length}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Acertos</span>
+        <strong>${acertosPartida}</strong>
       </div>
 
       <div class="detail-row">
@@ -1281,10 +872,8 @@
     $("barra-progresso").style.width = "100%";
 
     mostrarTela("tela-resultado");
-  }
-
-  // ==========================================
-  // 20. ÁREA DO PROFESSOR
+  }  // ==========================================
+  // 16. ÁREA DO PROFESSOR
   // ==========================================
 
   function renderizarProfessor() {
@@ -1294,8 +883,8 @@
 
     const todos = lerResultados();
 
-    const lista = todos.filter((resultado) =>
-      String(resultado.nome).toLowerCase().includes(filtro)
+    const lista = todos.filter(resultado =>
+      resultado.nome.toLowerCase().includes(filtro)
     );
 
     const media = lista.length
@@ -1332,24 +921,22 @@
       return;
     }
 
-    $("tabela-resultados").innerHTML = lista.map(
-      (resultado) => `
-        <tr>
-          <td>${escapar(resultado.nome)}</td>
-          <td>${escapar(resultado.fase)}</td>
-          <td>${resultado.acertos}</td>
-          <td>${resultado.erros}</td>
-          <td>${resultado.precisao}%</td>
-          <td>
-            ${new Date(resultado.data).toLocaleString("pt-BR")}
-          </td>
-        </tr>
-      `
-    ).join("");
+    $("tabela-resultados").innerHTML = lista.map(resultado => `
+      <tr>
+        <td>${escapar(resultado.nome)}</td>
+        <td>${escapar(resultado.fase)}</td>
+        <td>${resultado.acertos}</td>
+        <td>${resultado.erros}</td>
+        <td>${resultado.precisao}%</td>
+        <td>
+          ${new Date(resultado.data).toLocaleString("pt-BR")}
+        </td>
+      </tr>
+    `).join("");
   }
 
   // ==========================================
-  // 21. EXPORTAR RESULTADOS CSV
+  // 17. EXPORTAR CSV
   // ==========================================
 
   function exportarCSV() {
@@ -1360,6 +947,7 @@
         "Sem resultados",
         "Ainda não existem resultados para exportar."
       );
+
       return;
     }
 
@@ -1374,7 +962,7 @@
       ]
     ];
 
-    dados.forEach((resultado) => {
+    dados.forEach(resultado => {
       linhas.push([
         resultado.nome,
         resultado.fase,
@@ -1385,13 +973,11 @@
       ]);
     });
 
-    const csv =
-      "\uFEFF" +
-      linhas.map((linha) =>
-        linha.map((valor) =>
-          `"${String(valor).replace(/"/g, '""')}"`
-        ).join(";")
-      ).join("\r\n");
+    const csv = "\uFEFF" + linhas.map(linha =>
+      linha.map(valor =>
+        `"${String(valor).replace(/"/g, '""')}"`
+      ).join(";")
+    ).join("\r\n");
 
     const arquivo = new Blob(
       [csv],
@@ -1409,7 +995,7 @@
   }
 
   // ==========================================
-  // 22. EVENTOS DOS BOTÕES
+  // 18. EVENTOS
   // ==========================================
 
   $("btn-jogar").addEventListener("click", () => {
@@ -1432,16 +1018,29 @@
   });
 
   $("btn-sair-fase").addEventListener("click", () => {
+    pararAudio();
     renderizarFases();
     mostrarTela("tela-selecao");
   });
 
   $("btn-ouvir").addEventListener("click", () => {
-    if (faseAtual === 5) return;
+    const item = perguntasAtuais[indice];
 
-    if (perguntasAtuais[indice]) {
-      reproduzirAudio(perguntasAtuais[indice]);
+    if (item) {
+      reproduzirAudio(item);
     }
+  });
+
+  $("btn-ouvir-pergunta").addEventListener("click", lerPerguntaAtual);
+
+  $("btn-aumentar-fonte").addEventListener("click", evento => {
+    const ativo = document.body.classList.toggle("fonte-grande");
+    evento.currentTarget.setAttribute("aria-pressed", String(ativo));
+  });
+
+  $("btn-alto-contraste").addEventListener("click", evento => {
+    const ativo = document.body.classList.toggle("alto-contraste");
+    evento.currentTarget.setAttribute("aria-pressed", String(ativo));
   });
 
   $("btn-verificar").addEventListener(
@@ -1479,10 +1078,10 @@
   );
 
   // ==========================================
-  // 23. NOME DO ALUNO
+  // 19. NOME DO ALUNO
   // ==========================================
 
-  $("form-aluno").addEventListener("submit", (evento) => {
+  $("form-aluno").addEventListener("submit", evento => {
     evento.preventDefault();
 
     nomeAluno = $("nome-aluno").value.trim();
@@ -1498,7 +1097,7 @@
   });
 
   // ==========================================
-  // 24. LIMPAR HISTÓRICO
+  // 20. LIMPAR HISTÓRICO
   // ==========================================
 
   $("btn-limpar-resultados").addEventListener("click", () => {
@@ -1513,32 +1112,30 @@
   });
 
   // ==========================================
-  // 25. NAVEGAÇÃO GERAL
+  // 21. NAVEGAÇÃO GERAL
   // ==========================================
 
   $("btn-fechar-modal").addEventListener("click", () => {
     $("modal-mensagem").close();
   });
 
-  $("brand-home").addEventListener("click", (evento) => {
+  $("brand-home").addEventListener("click", evento => {
     evento.preventDefault();
+    pararAudio();
     mostrarTela("tela-inicial");
   });
 
-  document.querySelectorAll("[data-go-home]").forEach((botao) => {
+  document.querySelectorAll("[data-go-home]").forEach(botao => {
     botao.addEventListener("click", () => {
+      pararAudio();
       mostrarTela("tela-inicial");
     });
   });
 
   // ==========================================
-  // 26. INICIALIZAÇÃO
+  // 22. INICIALIZAÇÃO
   // ==========================================
 
   $("nome-aluno").value = nomeAluno;
-
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.getVoices();
-  }
 
 })();

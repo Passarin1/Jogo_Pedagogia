@@ -1,406 +1,251 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#5267d8">
-  <meta name="description" content="Jogo educativo para aprender letras, sons e formar palavras.">
+  <meta name="description" content="Jogo educativo para aprender letras e reconhecer fonemas.">
   <title>Jogo de Fonemas</title>
-
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
-
-  <!-- CABEÇALHO -->
   <header class="topbar">
     <a class="brand" href="#" id="brand-home">
       <span class="brand-mark">Aa</span>
       <span>Jogo de Fonemas</span>
     </a>
-
-    <button class="btn btn-ghost btn-small" id="btn-professor-topo">
-      Área do professor
-    </button>
+    <div class="topbar-actions">
+      <div class="accessibility-controls" aria-label="Opções de acessibilidade">
+        <button class="btn btn-ghost btn-small" id="btn-ouvir-pergunta" type="button" aria-label="Ouvir pergunta">
+          🔊 Ler pergunta
+        </button>
+        <button class="btn btn-ghost btn-small" id="btn-aumentar-fonte" type="button" aria-pressed="false">
+          A+ Fonte
+        </button>
+        <button class="btn btn-ghost btn-small" id="btn-alto-contraste" type="button" aria-pressed="false">
+          ◐ Contraste
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-small" id="btn-professor-topo">
+        Área do professor
+      </button>
+    </div>
   </header>
 
   <main class="app-shell">
-
-    <!-- TELA INICIAL -->
     <section id="tela-inicial" class="screen hero-screen">
-
       <div class="hero-copy">
         <span class="eyebrow">APRENDER PODE SER UMA AVENTURA</span>
-
-        <h1>
-          Descubra os sons.<br>
-          <span>Encontre as letras!</span>
-        </h1>
-
+        <h1>Descubra os sons.<br><span>Encontre as letras!</span></h1>
         <p>
-          Uma jornada divertida para ouvir sons, reconhecer letras,
+          Uma jornada divertida para reconhecer fonemas, identificar letras,
           descobrir palavras e praticar a escrita.
         </p>
-
         <div class="hero-actions">
           <button class="btn btn-primary btn-large" id="btn-jogar">
             Começar a jornada →
           </button>
-
           <button class="btn btn-secondary btn-large" id="btn-como-jogar">
             Como jogar?
           </button>
         </div>
-
         <div class="hero-note">
           <span class="note-dot"></span>
-          Você pode ouvir quantas vezes quiser.
+          Aprenda observando os fonemas e exemplos visuais.
         </div>
       </div>
 
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
-
         <div class="letter-tile tile-a">A</div>
         <div class="letter-tile tile-b">B</div>
         <div class="letter-tile tile-m">M</div>
         <div class="letter-tile tile-p">P</div>
-
         <div class="mascot">
           <span class="mascot-eyes">● ●</span>
           <span class="mascot-smile">⌣</span>
           <span class="mascot-book">📖</span>
         </div>
-
         <div class="floating-star star-one">✦</div>
         <div class="floating-star star-two">✧</div>
       </div>
-
     </section>
 
-    <!-- COMO JOGAR -->
     <section id="tela-como-jogar" class="screen hidden">
-
       <div class="section-heading">
         <span class="eyebrow">PASSO A PASSO</span>
         <h1>Como jogar?</h1>
-
-        <p>
-          Você vai passar por cinco atividades.
-          Escute, observe e escolha com calma.
-        </p>
+        <p>Você vai passar por cinco atividades. Observe, associe e escolha com calma.</p>
       </div>
 
       <div class="how-grid">
-
         <article class="info-card">
-          <span class="step-icon">🔊</span>
+          <span class="step-icon">🔤</span>
           <h3>1. Aprender</h3>
-          <p>Conheça as letras e ouça seus nomes.</p>
+          <p>Conheça as letras, seus fonemas e palavras de exemplo.</p>
         </article>
-
         <article class="info-card">
           <span class="step-icon">🔎</span>
           <h3>2. Reconhecer</h3>
-          <p>Ouça e escolha a letra correspondente.</p>
+          <p>Observe o fonema escrito e escolha a letra correspondente.</p>
         </article>
-
         <article class="info-card">
           <span class="step-icon">🧩</span>
           <h3>3. Associar</h3>
-          <p>Descubra qual palavra começa com a letra.</p>
+          <p>Descubra qual palavra começa com a letra apresentada.</p>
         </article>
-
         <article class="info-card">
           <span class="step-icon">✏️</span>
           <h3>4. Escrever</h3>
-          <p>Identifique a letra e pratique digitando-a.</p>
+          <p>Identifique o fonema e pratique digitando a letra.</p>
         </article>
-
         <article class="info-card">
-          <span class="step-icon">🔤</span>
-          <h3>5. Montar palavras</h3>
-          <p>
-            Observe a imagem e organize as letras
-            para formar o nome do objeto.
-          </p>
+          <span class="step-icon">🏆</span>
+          <h3>5. Desafio</h3>
+          <p>Mostre o que aprendeu com menos dicas.</p>
         </article>
-
       </div>
 
       <div class="center-actions">
         <button class="btn btn-primary" id="btn-comecar-como">
           Entendi, vamos jogar!
         </button>
-
-        <button class="btn btn-ghost" data-go-home>
-          Voltar
-        </button>
+        <button class="btn btn-ghost" data-go-home>Voltar</button>
       </div>
-
     </section>
 
-    <!-- SELEÇÃO DE ATIVIDADES -->
     <section id="tela-selecao" class="screen hidden">
-
       <div class="section-heading">
         <span class="eyebrow">SUA JORNADA</span>
         <h1>Escolha uma atividade</h1>
-
-        <p>
-          Escolha uma atividade para começar.
-          Você pode jogar em qualquer ordem.
-        </p>
+        <p>Explore as fases livremente e pratique o que quiser.</p>
       </div>
-
-      <!-- PROGRESSO DA JORNADA -->
-      <div class="journey-progress">
-        <div class="journey-progress-track">
-          <div id="progresso-jornada"></div>
-        </div>
-      </div>
-
-      <!-- LISTA DAS CINCO ATIVIDADES -->
+      <div id="progresso-jornada" class="journey-progress"></div>
       <div id="lista-fases" class="phase-grid"></div>
-
       <div class="center-actions">
-        <button class="btn btn-ghost" data-go-home>
-          Voltar ao início
-        </button>
+        <button class="btn btn-ghost" data-go-home>Voltar ao início</button>
       </div>
-
     </section>
 
-    <!-- TELA DO JOGO -->
     <section id="tela-jogo" class="screen hidden">
-
       <div class="game-topline">
         <button class="btn btn-ghost btn-small" id="btn-sair-fase">
           ← Atividades
         </button>
-
         <div class="game-stats">
           <span id="fase-atual-label">Fase 1</span>
         </div>
       </div>
 
-      <!-- PROGRESSO DA ATIVIDADE -->
-      <div class="question-progress">
-        <div id="barra-progresso"></div>
-      </div>
-
+      <div class="question-progress"><div id="barra-progresso"></div></div>
       <div class="question-meta">
         <span id="pergunta-contador">Atividade 1</span>
         <span id="tentativas-label">Pode tentar novamente</span>
       </div>
 
-      <!-- CONTEÚDO DINÂMICO DAS PERGUNTAS -->
       <div id="conteudo-pergunta" class="question-card"></div>
+      <button class="btn btn-secondary hidden" id="btn-ouvir">Repetir áudio</button>
+      <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
 
-      <!-- FEEDBACK -->
-      <div
-        id="feedback"
-        class="feedback hidden"
-        role="status"
-        aria-live="polite">
-      </div>
-
-      <!-- BOTÕES DO JOGO -->
       <div class="game-footer">
-
-        <button class="btn btn-secondary" id="btn-ouvir">
-          🔊 Ouvir novamente
-        </button>
-
-        <button class="btn btn-primary" id="btn-verificar">
-          Conferir resposta
-        </button>
-
-        <button class="btn btn-primary hidden" id="btn-proxima">
-          Próxima →
-        </button>
-
+        <button class="btn btn-primary" id="btn-verificar">Conferir resposta</button>
+        <button class="btn btn-primary hidden" id="btn-proxima">Próxima →</button>
       </div>
-
     </section>
 
-    <!-- TELA DE RESULTADOS -->
     <section id="tela-resultado" class="screen hidden">
-
       <div class="result-hero">
         <div class="result-medal">🏆</div>
-
         <span class="eyebrow">JORNADA CONCLUÍDA</span>
-
         <h1 id="resultado-titulo">Parabéns!</h1>
-
-        <p id="resultado-mensagem">
-          Você terminou a atividade.
-        </p>
+        <p id="resultado-mensagem">Você terminou a atividade.</p>
       </div>
 
-      <!-- ESTATÍSTICAS -->
       <div class="result-stats">
-
         <article class="result-stat">
-          <span>✅</span>
-          <strong id="resultado-acertos">0</strong>
-          <small>Acertos</small>
+          <span>✅</span><strong id="resultado-acertos">0</strong><small>Acertos</small>
         </article>
-
         <article class="result-stat">
-          <span>🔁</span>
-          <strong id="resultado-erros">0</strong>
-          <small>Tentativas incorretas</small>
+          <span>❌</span><strong id="resultado-erros">0</strong><small>Erros</small>
         </article>
-
         <article class="result-stat">
-          <span>📈</span>
-          <strong id="resultado-percentual">0%</strong>
-          <small>Precisão</small>
+          <span>🎯</span><strong id="resultado-percentual">0%</strong><small>Precisão</small>
         </article>
-
       </div>
 
       <div class="result-detail" id="resultado-detalhe"></div>
 
       <div class="center-actions">
-
-        <button class="btn btn-primary" id="btn-voltar-fases">
-          Ver jornada
-        </button>
-
-        <button class="btn btn-secondary" id="btn-jogar-novamente">
-          Jogar novamente
-        </button>
-
+        <button class="btn btn-primary" id="btn-voltar-fases">Ver jornada</button>
+        <button class="btn btn-secondary" id="btn-jogar-novamente">Jogar novamente</button>
       </div>
-
     </section>
 
-    <!-- ÁREA DO PROFESSOR -->
     <section id="tela-professor" class="screen hidden">
-
       <div class="section-heading teacher-heading">
         <span class="eyebrow">ACOMPANHAMENTO</span>
-
         <h1>Área do professor</h1>
-
         <p>
           Veja os resultados registrados neste navegador.
           Esta versão não envia dados para a internet.
         </p>
       </div>
 
-      <!-- FERRAMENTAS DO PROFESSOR -->
       <div class="teacher-toolbar">
-
         <label class="field-label" for="filtro-aluno">
           Filtrar por nome
-
-          <input
-            id="filtro-aluno"
-            type="search"
-            placeholder="Digite o nome do aluno">
+          <input id="filtro-aluno" type="search" placeholder="Digite o nome do aluno">
         </label>
-
-        <button class="btn btn-secondary" id="btn-exportar">
-          Exportar CSV
-        </button>
-
-        <button class="btn btn-ghost" id="btn-limpar-resultados">
-          Limpar histórico
-        </button>
-
+        <button class="btn btn-secondary" id="btn-exportar">Exportar CSV</button>
+        <button class="btn btn-ghost" id="btn-limpar-resultados">Limpar histórico</button>
       </div>
 
-      <!-- CADASTRO DO ALUNO -->
       <form id="form-aluno" class="student-form">
-
         <label class="field-label" for="nome-aluno">
           Nome do aluno (opcional)
-
-          <input
-            id="nome-aluno"
-            type="text"
-            maxlength="60"
-            placeholder="Ex.: Ana">
+          <input id="nome-aluno" type="text" maxlength="60" placeholder="Ex.: Ana">
         </label>
-
-        <p>
-          O nome será associado às próximas partidas neste navegador.
-        </p>
-
-        <button class="btn btn-primary" type="submit">
-          Salvar nome
-        </button>
-
+        <p>O nome será associado às próximas partidas neste navegador.</p>
+        <button class="btn btn-primary" type="submit">Salvar nome</button>
       </form>
 
-      <!-- RESUMO DOS RESULTADOS -->
       <div class="teacher-summary" id="resumo-professor"></div>
 
-      <!-- HISTÓRICO -->
       <div class="table-wrap">
-
         <table>
           <thead>
             <tr>
               <th>Aluno</th>
               <th>Atividade</th>
               <th>Acertos</th>
-              <th>Tentativas incorretas</th>
+              <th>Erros</th>
               <th>Precisão</th>
               <th>Data</th>
             </tr>
           </thead>
-
           <tbody id="tabela-resultados"></tbody>
         </table>
-
       </div>
 
       <div class="center-actions">
-
-        <button class="btn btn-ghost" data-go-home>
-          Voltar ao início
-        </button>
-
-        <button class="btn btn-primary" id="btn-jogar-professor">
-          Iniciar jogo
-        </button>
-
+        <button class="btn btn-ghost" data-go-home>Voltar ao início</button>
+        <button class="btn btn-primary" id="btn-jogar-professor">Iniciar jogo</button>
       </div>
-
     </section>
-
   </main>
 
-  <!-- RODAPÉ -->
   <footer class="site-footer">
     <span>Jogo de Fonemas</span>
-    <span>
-      Aprender • Reconhecer • Associar • Escrever • Montar palavras
-    </span>
+    <span>Aprender • Reconhecer • Associar • Escrever • Desafiar-se</span>
   </footer>
 
-  <!-- MODAL DE MENSAGENS -->
   <dialog id="modal-mensagem" class="modal">
-
     <div class="modal-icon">💡</div>
-
     <h2 id="modal-titulo">Dica</h2>
-
     <p id="modal-texto"></p>
-
-    <button class="btn btn-primary" id="btn-fechar-modal">
-      Vamos lá!
-    </button>
-
+    <button class="btn btn-primary" id="btn-fechar-modal">Vamos lá!</button>
   </dialog>
-
 </body>
 </html>
