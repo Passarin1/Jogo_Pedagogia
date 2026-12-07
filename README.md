@@ -53,7 +53,7 @@ O desenvolvimento do **Jogo de Fonemas** busca utilizar a tecnologia como ferram
 
 A proposta não pretende substituir o professor ou os métodos tradicionais de ensino. O jogo funcionará como um **recurso complementar**, permitindo que a criança pratique determinadas habilidades de maneira interativa.
 
-A utilização de áudio, imagens, animações e desafios pode tornar a atividade mais atrativa para crianças em fase de alfabetização.
+A utilização de áudio, imagens, animações e atividades interativas pode tornar a atividade mais atrativa para crianças em fase de alfabetização.
 
 Além disso, o sistema poderá fornecer informações básicas sobre o desempenho da criança, permitindo que o professor identifique quais atividades apresentaram maior dificuldade.
 
@@ -101,7 +101,7 @@ A criança deverá passar por diferentes etapas para aprender a reconhecer os so
 
 A progressão será:
 
-> **Aprender → Reconhecer → Associar → Escrever → Desafiar-se**
+> **Aprender → Reconhecer → Associar → Escrever**
 
 A ideia é evitar que todas as fases sejam simplesmente perguntas de múltipla escolha.
 
@@ -245,28 +245,6 @@ A criança desenha a letra utilizando mouse ou tela sensível ao toque.
 
 ---
 
-# 13. Fase 5 - Desafio final
-
-Essa será a etapa de avaliação.
-
-Durante as fases anteriores, o jogo oferece auxílio.
-
-No desafio final, as dicas são reduzidas.
-
-Exemplo:
-
-> 🔊
-
-**Qual letra corresponde ao som?**
-
-A | B | D | P
-
-A criança responde.
-
-Serão apresentadas várias questões.
-
----
-
 # 14. Sistema de pontuação
 
 O jogo poderá utilizar uma pontuação simples.
@@ -340,10 +318,9 @@ Por exemplo:
 **① Aprender** ✅  
 **② Reconhecer** ✅  
 **③ Associar** 🔓  
-**④ Escrever** 🔒  
-**⑤ Desafio** 🔒
+**④ Escrever** 🔒
 
-Cada etapa será desbloqueada após a conclusão da anterior.
+As quatro atividades podem ser escolhidas livremente. O progresso incompleto fica salvo por criança neste navegador, incluindo a atividade atual, os acertos e os erros, e pode ser retomado depois.
 
 Isso transforma as atividades em uma progressão.
 
@@ -355,7 +332,7 @@ Ao finalizar o jogo:
 
 # 🎉 Parabéns!
 
-Você terminou o desafio.
+Você terminou a atividade.
 
 **Pontuação:** 80 pontos
 
@@ -370,7 +347,7 @@ Você terminou o desafio.
 | Reconhecimento dos sons | 90% |
 | Associação letra/som | 80% |
 | Palavras | 80% |
-| Desafio final | 70% |
+| Escrita das letras | 70% |
 
 Mensagem:
 
@@ -446,9 +423,6 @@ Depois de clicar em jogar:
    │ ✏️ Escrever │
    └─────────────┘
 
-   ┌─────────────┐
-   │ 🏆 Desafio  │
-   └─────────────┘
 ```
 
 ---
@@ -626,9 +600,7 @@ Uma evolução ainda mais avançada poderia tentar analisar a pronúncia, mas is
 
 # 29. Banco de dados
 
-Para a primeira versão, vocês podem fazer o jogo funcionar sem banco de dados.
-
-Os resultados podem existir apenas durante a sessão.
+O jogo registra o nome da criança, os resultados das fases concluídas e o progresso das partidas em andamento no armazenamento local do navegador. Ao voltar, a criança pode retomar a fase e continuar de onde parou. Os dados ficam neste navegador e não são enviados para a internet.
 
 Posteriormente, podem adicionar:
 
@@ -805,14 +777,13 @@ Adicionar:
 
 ---
 
-## Etapa 3: Todas as fases
+## Etapa 3: Quatro atividades
 
 Adicionar:
 
 - reconhecimento;
 - associação;
 - escrita;
-- desafio final.
 
 ---
 
@@ -939,7 +910,7 @@ O projeto também deverá permitir que o professor utilize os resultados das ati
 
 **Jogo de Fonemas** é um jogo educativo web destinado a crianças do 1º e 2º ano do Ensino Fundamental.
 
-A criança passará por cinco etapas:
+A criança passará por quatro etapas:
 
 > **1. Descobrir os sons**  
 > ↓  
@@ -947,13 +918,11 @@ A criança passará por cinco etapas:
 > ↓  
 > **3. Associar sons e palavras**  
 > ↓  
-> **4. Escrever/identificar letras**  
-> ↓  
-> **5. Realizar o desafio final**
+> **4. Escrever/identificar letras**
 
-O jogo utilizará **áudio, imagens, animações, perguntas, pontuação e feedback imediato** para tornar o processo de aprendizagem mais interativo.
+O jogo utilizará **áudio, imagens, animações, perguntas, feedback imediato e acompanhamento de progresso por criança** para tornar o processo de aprendizagem mais interativo.
 
-A primeira versão será desenvolvida utilizando **HTML, CSS e JavaScript**, com possibilidade de expansão para banco de dados, área do professor e gravação de voz.
+A versão atual utiliza **HTML, CSS, JavaScript e armazenamento local do navegador** para guardar nomes, resultados e partidas em andamento. Os dados não são compartilhados entre dispositivos ou navegadores.
 
 ---
 
@@ -994,9 +963,9 @@ Isso deixa muito mais fácil explicar para a professora **por que vocês estão 
 [ ] 13 - Fase 2
 [ ] 14 - Fase 3
 [ ] 15 - Fase 4
-[ ] 16 - Desafio final
-[ ] 17 - Resultado
-[ ] 18 - Sistema de progresso
+[ ] 16 - Resultado
+[ ] 17 - Sistema de progresso
+[ ] 18 - Salvar nome e partidas em andamento
 [ ] 19 - Interface final
 [ ] 20 - Teste no Chromebook
 [ ] 21 - Teste com usuário

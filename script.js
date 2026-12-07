@@ -33,13 +33,6 @@
       titulo: "Hora de escrever",
       emoji: "✏️",
       descricao: "Escute e digite a letra correspondente."
-    },
-    {
-      id: 5,
-      nome: "Desafio",
-      titulo: "Desafio das letras",
-      emoji: "🏆",
-      descricao: "Enfrente perguntas variadas com as 26 letras."
     }
   ];
 
@@ -83,7 +76,8 @@
   // ==========================================
 
   const STORAGE_KEY = "jogoFonemasResultadosV12";
-  const PROGRESS_KEY = "jogoFonemasProgressoV12";
+  const PROGRESS_KEY = "jogoFonemasProgressoV13";
+  const ACTIVE_GAMES_KEY = "jogoFonemasPartidasAtivasV13";
   const NAME_KEY = "jogoFonemasNomeAlunoV12";
 
   const $ = id => document.getElementById(id);
@@ -114,6 +108,7 @@
   let errosPartida = 0;
 
   let nomeAluno = localStorage.getItem(NAME_KEY) || "";
+  let chaveAluno = normalizarNome(nomeAluno);
 
   // ==========================================
   // 5. NAVEGAÇÃO
@@ -257,6 +252,36 @@
     );
   }
 
+  function normalizarNome(nome) {
+    return String(nome)
+      .trim()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("pt-BR");
+  }
+
+  function lerObjeto(chave) {
+    try {
+      const dados = JSON.parse(localStorage.getItem(chave));
+
+      return dados && typeof dados === "object" && !Array.isArray(dados)
+        ? dados
+        : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function lerPartidasAtivas() {
+    try {
+      const dados = JSON.parse(localStorage.getItem(ACTIVE_GAMES_KEY));
+
+      return Array.isArray(dados) ? dados : [];
+    } catch {
+      return [];
+    }
+  }
+
   function lerResultados() {
     try {
       return JSON.parse(
@@ -268,26 +293,77 @@
   }
 
   function progressoSalvo() {
-    try {
-      return JSON.parse(
-        localStorage.getItem(PROGRESS_KEY)
-      ) || { concluidas: [] };
-    } catch {
-      return { concluidas: [] };
-    }
+    return lerObjeto(PROGRESS_KEY)[chaveAluno] || { concluidas: [] };
   }
 
   function salvarProgresso() {
-    const progresso = progressoSalvo();
+    const todos = lerObjeto(PROGRESS_KEY);
+    const progresso = todos[chaveAluno] || { concluidas: [] };
 
     if (!progresso.concluidas.includes(faseAtual)) {
       progresso.concluidas.push(faseAtual);
     }
 
-    localStorage.setItem(
-      PROGRESS_KEY,
-      JSON.stringify(progresso)
+    todos[chaveAluno] = progresso;
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(todos));
+  }
+
+  function partidaAtiva(fase, aluno = chaveAluno) {
+    return lerPartidasAtivas().find(partida =>
+      partida.chaveAluno === aluno && partida.faseId === fase
     );
+  }
+
+  function salvarPartidaAtiva() {
+    if (
+      $("tela-jogo").classList.contains("hidden") ||
+      !chaveAluno ||
+      faseAtual < 1 ||
+      faseAtual > FASES.length
+    ) return;
+
+    const partidas = lerPartidasAtivas();
+    const partida = {
+      chaveAluno,
+      nome: nomeAluno,
+      faseId: faseAtual,
+      fase: FASES[faseAtual - 1].nome,
+      indice: Math.min(
+        indice + (respondida ? 1 : 0),
+        perguntasAtuais.length
+      ),
+      totalPerguntas: perguntasAtuais.length,
+      acertos: acertosPartida,
+      erros: errosPartida,
+      atualizadoEm: new Date().toISOString()
+    };
+    const existente = partidas.findIndex(item =>
+      item.chaveAluno === chaveAluno && item.faseId === faseAtual
+    );
+
+    if (existente >= 0) {
+      partidas[existente] = partida;
+    } else {
+      partidas.push(partida);
+    }
+
+    localStorage.setItem(ACTIVE_GAMES_KEY, JSON.stringify(partidas));
+  }
+
+  function removerPartidaAtiva(fase = faseAtual) {
+    const partidas = lerPartidasAtivas().filter(partida =>
+      !(partida.chaveAluno === chaveAluno && partida.faseId === fase)
+    );
+
+    localStorage.setItem(ACTIVE_GAMES_KEY, JSON.stringify(partidas));
+  }
+
+  function atualizarNomeAluno(nome) {
+    nomeAluno = nome.trim();
+    chaveAluno = normalizarNome(nomeAluno);
+    localStorage.setItem(NAME_KEY, nomeAluno);
+    $("nome-aluno").value = nomeAluno;
+    $("nome-crianca-jogo").value = nomeAluno;
   }
 
   // ==========================================
@@ -296,9 +372,39 @@
 
   function renderizarFases() {
     const progresso = progressoSalvo();
+    const partidas = lerPartidasAtivas();
+    const partidaDaCrianca = partidas.filter(
+      partida => partida.chaveAluno === chaveAluno
+    );
+    const concluidas = progresso.concluidas || [];
+
+    $("progresso-jogador").classList.toggle(
+      "hidden",
+      partidaDaCrianca.length === 0 && Boolean(nomeAluno)
+    );
+
+    if (partidaDaCrianca.length) {
+      const acertos = partidaDaCrianca.reduce(
+        (total, partida) => total + partida.acertos,
+        0
+      );
+      const erros = partidaDaCrianca.reduce(
+        (total, partida) => total + partida.erros,
+        0
+      );
+
+      $("progresso-jogador").textContent =
+        `Partidas em andamento: ${partidaDaCrianca.length} · Acertos: ${acertos} · Erros: ${erros}`;
+    } else if (!nomeAluno) {
+      $("progresso-jogador").textContent =
+        "Digite o nome da criança para salvar e acompanhar o progresso.";
+    }
 
     $("lista-fases").innerHTML = FASES.map(fase => {
-      const concluida = progresso.concluidas.includes(fase.id);
+      const concluida = concluidas.includes(fase.id);
+      const partida = partidaDaCrianca.find(
+        item => item.faseId === fase.id
+      );
 
       return `
         <button class="phase-card" data-fase="${fase.id}">
@@ -308,9 +414,18 @@
 
           <p>${fase.descricao}</p>
 
-          <span class="phase-status">
-            ${concluida ? "✓ Concluída" : "Disponível"}
-          </span>
+          ${partida ? `
+            <span class="phase-status in-progress">
+              Em andamento · Atividade ${Math.min(partida.indice + 1, partida.totalPerguntas)} de ${partida.totalPerguntas}
+            </span>
+            <span class="phase-progress-stats">
+              Acertos: ${partida.acertos} · Erros: ${partida.erros}
+            </span>
+          ` : `
+            <span class="phase-status">
+              ${concluida ? "✓ Concluída" : "Disponível"}
+            </span>
+          `}
         </button>
       `;
     }).join("");
@@ -328,21 +443,36 @@
   // 9. INICIAR ATIVIDADE
   // ==========================================
 
-  function iniciarFase(id) {
+  function iniciarFase(id, retomar = true) {
+    if (!nomeAluno) {
+      $("progresso-jogador").textContent =
+        "Digite o nome da criança para salvar e acompanhar o progresso.";
+      $("progresso-jogador").classList.remove("hidden");
+      $("nome-crianca-jogo").focus();
+      return;
+    }
+
     pararAudio();
 
     faseAtual = id;
-    indice = 0;
+    const partidaSalva = retomar ? partidaAtiva(id) : null;
+    indice = partidaSalva?.indice || 0;
     selecao = null;
     respondida = false;
 
-    acertosPartida = 0;
-    errosPartida = 0;
+    acertosPartida = partidaSalva?.acertos || 0;
+    errosPartida = partidaSalva?.erros || 0;
 
     // Todas as atividades apresentam as letras na ordem do alfabeto.
     perguntasAtuais = [...LETRAS];
 
+    if (indice >= perguntasAtuais.length) {
+      finalizarFase();
+      return;
+    }
+
     mostrarTela("tela-jogo");
+    salvarPartidaAtiva();
     renderizarPergunta();
   }
 
@@ -399,31 +529,6 @@
             aria-label="Letra ${opcao.letra}"
           >
             ${opcao.letra}
-          </button>
-        `).join("")}
-      </div>
-    `;
-  }
-
-  function construirOpcoesDeAudio(item) {
-    const outrasOpcoes = embaralhar(
-      LETRAS.filter(letra => letra.letra !== item.letra)
-    ).slice(0, 3);
-
-    const opcoes = embaralhar([item, ...outrasOpcoes]);
-
-    return `
-      <div class="audio-choices">
-        ${opcoes.map((opcao, indiceOpcao) => `
-          <button
-            class="choice audio-choice ${selecao === opcao.letra ? "selected" : ""}"
-            type="button"
-            data-resposta="${opcao.letra}"
-            data-opcao-audio="${opcao.letra}"
-            aria-label="Ouvir opção ${indiceOpcao + 1} e selecioná-la"
-          >
-            <span aria-hidden="true">🔊</span>
-            <strong>Opção ${indiceOpcao + 1}</strong>
           </button>
         `).join("")}
       </div>
@@ -553,7 +658,7 @@
     // FASE 4: ESCREVER
     // ------------------------------------------
 
-    else if (faseAtual === 4) {
+    else {
       conteudo = `
         <span class="question-kicker">Pratique a escrita</span>
 
@@ -579,30 +684,6 @@
       tipoPergunta = "escrita";
     }
 
-    // ------------------------------------------
-    // FASE 5: DESAFIO FINAL
-    // ------------------------------------------
-
-    else {
-      tipoPergunta = "audio";
-
-      conteudo = `
-        <span class="question-kicker">Desafio final</span>
-
-        <h2 class="question-title">
-          Qual áudio corresponde à letra
-          <span style="color:var(--primary)">${item.letra}</span>?
-        </h2>
-
-        <div class="big-letter" aria-label="Letra ${item.letra}">
-          ${item.letra}
-        </div>
-
-        <p>Ouça as quatro opções e escolha o verdadeiro áudio desta letra.</p>
-        ${construirOpcoesDeAudio(item)}
-      `;
-    }
-
     $("conteudo-pergunta").innerHTML = conteudo;
 
     // Botão geral para repetir o áudio.
@@ -625,18 +706,7 @@
           if (respondida) return;
 
           selecao = botao.dataset.resposta;
-
-          const opcaoAudio = botao.dataset.opcaoAudio;
-
-          if (opcaoAudio) {
-            const itemOpcao = LETRAS.find(
-              letra => letra.letra === opcaoAudio
-            );
-
-            if (itemOpcao) {
-              reproduzirAudio(itemOpcao);
-            }
-          }
+          salvarPartidaAtiva();
 
           $("conteudo-pergunta")
             .querySelectorAll("[data-resposta]")
@@ -658,6 +728,7 @@
 
         respondida = true;
         acertosPartida++;
+        salvarPartidaAtiva();
 
         mostrarFeedback(
           `Muito bem! Você conheceu a letra ${item.letra}.`,
@@ -743,6 +814,7 @@
     if (correta) {
       respondida = true;
       acertosPartida++;
+      salvarPartidaAtiva();
 
       const mensagens = [
         "Muito bem! Você acertou!",
@@ -762,6 +834,7 @@
       $("btn-proxima").classList.remove("hidden");
     } else {
       errosPartida++;
+      salvarPartidaAtiva();
 
       mostrarFeedback(
         "Não foi dessa vez! Tente novamente.",
@@ -788,8 +861,10 @@
     pararAudio();
 
     indice++;
+    respondida = false;
 
     if (indice < perguntasAtuais.length) {
+      salvarPartidaAtiva();
       renderizarPergunta();
     } else {
       finalizarFase();
@@ -803,6 +878,7 @@
   function finalizarFase() {
     pararAudio();
     salvarProgresso();
+    removerPartidaAtiva();
 
     const totalTentativas =
       acertosPartida + errosPartida;
@@ -882,6 +958,9 @@
     ).trim().toLowerCase();
 
     const todos = lerResultados();
+    const partidasAtivas = lerPartidasAtivas().filter(partida =>
+      partida.nome.toLowerCase().includes(filtro)
+    );
 
     const lista = todos.filter(resultado =>
       resultado.nome.toLowerCase().includes(filtro)
@@ -898,8 +977,13 @@
 
     $("resumo-professor").innerHTML = `
       <div class="summary-card">
-        <small>Partidas registradas</small>
+        <small>Fases concluídas</small>
         <strong>${lista.length}</strong>
+      </div>
+
+      <div class="summary-card">
+        <small>Fases em andamento</small>
+        <strong>${partidasAtivas.length}</strong>
       </div>
 
       <div class="summary-card">
@@ -908,12 +992,11 @@
       </div>
     `;
 
-    if (!lista.length) {
+    if (!lista.length && !partidasAtivas.length) {
       $("tabela-resultados").innerHTML = `
         <tr>
           <td colspan="6" class="empty-row">
-            Nenhum resultado registrado ainda.
-            Conclua uma atividade para começar.
+            Nenhum resultado ou progresso registrado ainda.
           </td>
         </tr>
       `;
@@ -932,7 +1015,23 @@
           ${new Date(resultado.data).toLocaleString("pt-BR")}
         </td>
       </tr>
-    `).join("");
+    `).join("") + partidasAtivas.map(partida => {
+      const tentativas = partida.acertos + partida.erros;
+      const precisaoParcial = tentativas
+        ? Math.round((partida.acertos / tentativas) * 100)
+        : 0;
+
+      return `
+        <tr>
+          <td>${escapar(partida.nome)}</td>
+          <td>${escapar(partida.fase)} · Em andamento (${Math.min(partida.indice + 1, partida.totalPerguntas)}/${partida.totalPerguntas})</td>
+          <td>${partida.acertos}</td>
+          <td>${partida.erros}</td>
+          <td>${precisaoParcial}%</td>
+          <td>${new Date(partida.atualizadoEm).toLocaleString("pt-BR")}</td>
+        </tr>
+      `;
+    }).join("");
   }
 
   // ==========================================
@@ -941,8 +1040,9 @@
 
   function exportarCSV() {
     const dados = lerResultados();
+    const partidasAtivas = lerPartidasAtivas();
 
-    if (!dados.length) {
+    if (!dados.length && !partidasAtivas.length) {
       abrirModal(
         "Sem resultados",
         "Ainda não existem resultados para exportar."
@@ -954,7 +1054,8 @@
     const linhas = [
       [
         "Aluno",
-        "Atividade",
+        "Atividade / progresso",
+        "Situação",
         "Acertos",
         "Tentativas incorretas",
         "Precisao",
@@ -966,10 +1067,28 @@
       linhas.push([
         resultado.nome,
         resultado.fase,
+        "Concluída",
         resultado.acertos,
         resultado.erros,
         `${resultado.precisao}%`,
         new Date(resultado.data).toLocaleString("pt-BR")
+      ]);
+    });
+
+    partidasAtivas.forEach(partida => {
+      const tentativas = partida.acertos + partida.erros;
+      const precisaoParcial = tentativas
+        ? Math.round((partida.acertos / tentativas) * 100)
+        : 0;
+
+      linhas.push([
+        partida.nome,
+        `${partida.fase} - atividade ${Math.min(partida.indice + 1, partida.totalPerguntas)}/${partida.totalPerguntas}`,
+        "Em andamento",
+        partida.acertos,
+        partida.erros,
+        `${precisaoParcial}%`,
+        new Date(partida.atualizadoEm).toLocaleString("pt-BR")
       ]);
     });
 
@@ -1018,6 +1137,7 @@
   });
 
   $("btn-sair-fase").addEventListener("click", () => {
+    salvarPartidaAtiva();
     pararAudio();
     renderizarFases();
     mostrarTela("tela-selecao");
@@ -1059,7 +1179,7 @@
   });
 
   $("btn-jogar-novamente").addEventListener("click", () => {
-    iniciarFase(faseAtual);
+    iniciarFase(faseAtual, false);
   });
 
   $("btn-jogar-professor").addEventListener("click", () => {
@@ -1084,9 +1204,7 @@
   $("form-aluno").addEventListener("submit", evento => {
     evento.preventDefault();
 
-    nomeAluno = $("nome-aluno").value.trim();
-
-    localStorage.setItem(NAME_KEY, nomeAluno);
+    atualizarNomeAluno($("nome-aluno").value);
 
     abrirModal(
       "Nome salvo",
@@ -1096,17 +1214,27 @@
     );
   });
 
+  $("nome-crianca-jogo").addEventListener("input", evento => {
+    nomeAluno = evento.currentTarget.value.trim();
+    chaveAluno = normalizarNome(nomeAluno);
+    localStorage.setItem(NAME_KEY, nomeAluno);
+    $("nome-aluno").value = nomeAluno;
+    renderizarFases();
+  });
+
   // ==========================================
   // 20. LIMPAR HISTÓRICO
   // ==========================================
 
   $("btn-limpar-resultados").addEventListener("click", () => {
     const confirmou = confirm(
-      "Tem certeza de que deseja apagar todo o histórico deste navegador?"
+      "Tem certeza de que deseja apagar o histórico e o progresso das partidas deste navegador?"
     );
 
     if (confirmou) {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(PROGRESS_KEY);
+      localStorage.removeItem(ACTIVE_GAMES_KEY);
       renderizarProfessor();
     }
   });
@@ -1121,21 +1249,26 @@
 
   $("brand-home").addEventListener("click", evento => {
     evento.preventDefault();
+    salvarPartidaAtiva();
     pararAudio();
     mostrarTela("tela-inicial");
   });
 
   document.querySelectorAll("[data-go-home]").forEach(botao => {
     botao.addEventListener("click", () => {
+      salvarPartidaAtiva();
       pararAudio();
       mostrarTela("tela-inicial");
     });
   });
+
+  window.addEventListener("pagehide", salvarPartidaAtiva);
 
   // ==========================================
   // 22. INICIALIZAÇÃO
   // ==========================================
 
   $("nome-aluno").value = nomeAluno;
+  $("nome-crianca-jogo").value = nomeAluno;
 
 })();

@@ -454,8 +454,31 @@ input:focus-visible {
 
 .phase-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 13px;
+}
+
+.player-name-field {
+  max-width: 600px;
+  margin: 0 auto 18px;
+}
+
+.player-name-field > p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  text-align: center;
+}
+
+.player-progress-message {
+  max-width: 600px;
+  margin: 0 auto 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--lavender);
+  color: var(--primary-dark);
+  text-align: center;
+  font-weight: 900;
 }
 
 .phase-card {
@@ -505,6 +528,16 @@ input:focus-visible {
   font-size: .72rem;
   font-weight: 900;
   color: var(--primary);
+}
+
+.phase-status.in-progress {
+  color: #a06416;
+}
+
+.phase-progress-stats {
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 800;
 }
 
 .game-topline {
@@ -681,25 +714,6 @@ input:focus-visible {
   width: 100%;
   max-width: 540px;
   margin: 14px auto 0;
-}
-
-.audio-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(130px, 1fr));
-  gap: 12px;
-  width: 100%;
-  max-width: 520px;
-  margin: 18px auto 0;
-}
-
-.audio-choice {
-  min-height: 92px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 1rem;
 }
 
 .choice {

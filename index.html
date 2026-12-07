@@ -77,7 +77,7 @@
       <div class="section-heading">
         <span class="eyebrow">PASSO A PASSO</span>
         <h1>Como jogar?</h1>
-        <p>Você vai passar por cinco atividades. Observe, associe e escolha com calma.</p>
+        <p>Você vai passar por quatro atividades. Observe, associe e escolha com calma.</p>
       </div>
 
       <div class="how-grid">
@@ -101,11 +101,6 @@
           <h3>4. Escrever</h3>
           <p>Identifique o fonema e pratique digitando a letra.</p>
         </article>
-        <article class="info-card">
-          <span class="step-icon">🏆</span>
-          <h3>5. Desafio</h3>
-          <p>Mostre o que aprendeu com menos dicas.</p>
-        </article>
       </div>
 
       <div class="center-actions">
@@ -122,6 +117,14 @@
         <h1>Escolha uma atividade</h1>
         <p>Explore as fases livremente e pratique o que quiser.</p>
       </div>
+      <div class="player-name-field">
+        <label class="field-label" for="nome-crianca-jogo">
+          Nome da criança
+          <input id="nome-crianca-jogo" type="text" maxlength="60" autocomplete="name" placeholder="Digite o nome para salvar o progresso">
+        </label>
+        <p>O progresso e os resultados serão salvos neste navegador com este nome.</p>
+      </div>
+      <div id="progresso-jogador" class="player-progress-message hidden" role="status"></div>
       <div id="progresso-jornada" class="journey-progress"></div>
       <div id="lista-fases" class="phase-grid"></div>
       <div class="center-actions">
@@ -188,7 +191,7 @@
         <span class="eyebrow">ACOMPANHAMENTO</span>
         <h1>Área do professor</h1>
         <p>
-          Veja os resultados registrados neste navegador.
+          Veja os resultados e as partidas em andamento registrados neste navegador.
           Esta versão não envia dados para a internet.
         </p>
       </div>
@@ -204,7 +207,7 @@
 
       <form id="form-aluno" class="student-form">
         <label class="field-label" for="nome-aluno">
-          Nome do aluno (opcional)
+          Nome da criança
           <input id="nome-aluno" type="text" maxlength="60" placeholder="Ex.: Ana">
         </label>
         <p>O nome será associado às próximas partidas neste navegador.</p>
@@ -218,7 +221,7 @@
           <thead>
             <tr>
               <th>Aluno</th>
-              <th>Atividade</th>
+              <th>Atividade / progresso</th>
               <th>Acertos</th>
               <th>Erros</th>
               <th>Precisão</th>
@@ -238,7 +241,7 @@
 
   <footer class="site-footer">
     <span>Jogo de Fonemas</span>
-    <span>Aprender • Reconhecer • Associar • Escrever • Desafiar-se</span>
+    <span>Aprender • Reconhecer • Associar • Escrever</span>
   </footer>
 
   <dialog id="modal-mensagem" class="modal">
