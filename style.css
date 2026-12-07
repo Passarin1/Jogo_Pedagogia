@@ -115,12 +115,26 @@ button {
 }
 
 .hero-screen {
-  min-height: 550px;
+  position: relative;
+  isolation: isolate;
+  min-height: 560px;
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   align-items: center;
-  gap: 28px;
-  padding: 30px 22px;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(30px, 5vw, 58px);
+  overflow: hidden;
+  border: 1px solid #e8eaff;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 4% 2%, rgba(216, 222, 255, .72), transparent 34%),
+    linear-gradient(125deg, #fff 15%, #f7f8ff 100%);
+  box-shadow: 0 24px 70px rgba(41, 52, 115, .08);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -130,6 +144,14 @@ button {
   letter-spacing: .14em;
   font-weight: 900;
   margin-bottom: 13px;
+}
+
+.hero-copy .eyebrow {
+  padding: 9px 13px;
+  border: 1px solid #dfe3ff;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  letter-spacing: .1em;
 }
 
 .hero-copy h1,
@@ -154,6 +176,10 @@ button {
   color: var(--muted);
   max-width: 560px;
   margin: 0 0 26px;
+}
+
+.hero-copy > p {
+  max-width: 490px;
 }
 
 .hero-actions {
@@ -212,6 +238,10 @@ input:focus-visible {
   padding: 16px 23px;
 }
 
+.hero-actions .btn-primary {
+  box-shadow: 0 11px 24px rgba(82, 103, 216, .28);
+}
+
 .btn-small {
   padding: 9px 13px;
   border-radius: 11px;
@@ -222,9 +252,15 @@ input:focus-visible {
   display: flex;
   gap: 9px;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
   color: var(--muted);
   font-size: .83rem;
   margin-top: 28px;
+  padding: 10px 14px;
+  border: 1px solid #e9ebf6;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .78);
 }
 
 .note-dot {
@@ -236,11 +272,17 @@ input:focus-visible {
 }
 
 .hero-art {
-  height: 440px;
+  height: 420px;
   position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 46% 54% 48% 52%;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .9) 0 24%, transparent 25%),
+    linear-gradient(145deg, #eef0ff 5%, #f8f2ff 55%, #fff4e7 100%);
+  box-shadow: inset 0 0 45px rgba(255, 255, 255, .75);
 }
 
 .orbit {
@@ -305,7 +347,6 @@ input:focus-visible {
   top: 85px;
   font-size: 43px;
   color: white;
-  transform: rotate(180deg);
 }
 
 .mascot-book {
@@ -1036,7 +1077,7 @@ tbody tr:last-child td {
 @media (max-width: 850px) {
   .hero-screen {
     grid-template-columns: 1fr;
-    padding: 20px 5px;
+    padding: clamp(24px, 5vw, 40px);
   }
 
   .hero-copy {
@@ -1099,6 +1140,12 @@ tbody tr:last-child td {
 
   .hero-copy h1 {
     font-size: 2.35rem;
+  }
+
+  .hero-screen {
+    gap: 10px;
+    padding: 24px 17px;
+    border-radius: 24px;
   }
 
   .hero-art {

@@ -65,7 +65,7 @@
     { letra: "T", fala: "Tê", palavra: "Tartaruga", emoji: "🐢" },
     { letra: "U", fala: "U", palavra: "Uva", emoji: "🍇" },
     { letra: "V", fala: "Vê", palavra: "Vaca", emoji: "🐄" },
-    { letra: "W", fala: "Dáblio", palavra: "Wi-fi", emoji: "🛜" },
+    { letra: "W", fala: "Dáblio", palavra: "Wesley", emoji: "👦" },
     { letra: "X", fala: "Xis", palavra: "Xícara", emoji: "☕" },
     { letra: "Y", fala: "Ípsilon", palavra: "Yoga", emoji: "🧘" },
     { letra: "Z", fala: "Zê", palavra: "Zebra", emoji: "🦓" }
