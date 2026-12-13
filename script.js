@@ -149,8 +149,8 @@
     const nomesEspeciais = {
       H: "Explicação do som H.mp3",
       M: "M-1.mp3",
-      U: "Uu.mp3",
-      W: "W(improviso).mp3"
+      W: "W.mp3",
+      Y: "Y.1.mp3"
     };
 
     const arquivo = nomesEspeciais[item.letra] || `${item.letra}.mp3`;
@@ -333,6 +333,7 @@
         perguntasAtuais.length
       ),
       totalPerguntas: perguntasAtuais.length,
+      perguntas: perguntasAtuais.map(item => item.letra),
       acertos: acertosPartida,
       erros: errosPartida,
       atualizadoEm: new Date().toISOString()
@@ -463,8 +464,26 @@
     acertosPartida = partidaSalva?.acertos || 0;
     errosPartida = partidaSalva?.erros || 0;
 
-    // Todas as atividades apresentam as letras na ordem do alfabeto.
-    perguntasAtuais = [...LETRAS];
+    // A fase 1 mantém o alfabeto em ordem.
+    // Nas fases 2, 3 e 4, cada partida usa uma sequência aleatória.
+    if (retomar && Array.isArray(partidaSalva?.perguntas)) {
+      const letrasSalvas = new Set(partidaSalva.perguntas);
+
+      perguntasAtuais = partidaSalva.perguntas
+        .map(letra => LETRAS.find(item => item.letra === letra))
+        .filter(Boolean);
+
+      if (
+        perguntasAtuais.length !== LETRAS.length ||
+        letrasSalvas.size !== LETRAS.length
+      ) {
+        perguntasAtuais =
+          id === 1 ? [...LETRAS] : embaralhar(LETRAS);
+      }
+    } else {
+      perguntasAtuais =
+        id === 1 ? [...LETRAS] : embaralhar(LETRAS);
+    }
 
     if (indice >= perguntasAtuais.length) {
       finalizarFase();
